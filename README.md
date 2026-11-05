@@ -138,7 +138,7 @@ Seria necessário:
 
 ## Autor
 
-**João Batista da Silva Neto**
+**João Batista Neto**
 Front-end Lead & Scrum Master
 
 - GitHub: [@joaobatis1a](https://github.com/joaobatis1a)
