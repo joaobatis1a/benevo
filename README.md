@@ -1,44 +1,59 @@
 # Benevo
 
-**Gestão de doações para ONGs** · Java · MongoDB
+**Plataforma de doações para ONGs, com áreas para doador, beneficiário e equipe da ONG** · HTML · CSS · JavaScript · Java · Spring Boot · MongoDB
 
-[![Demo](https://img.shields.io/badge/demo-online-3B82F6?style=flat-square)](https://benevo-demo.vercel.app/demo.html)
-[![Java](https://img.shields.io/badge/Java-17-3B82F6?style=flat-square&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com)
+[![Site](https://img.shields.io/badge/site-online-FBBF24?style=flat-square)](https://benevo-demo.vercel.app/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Java](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 
-> **Projeto acadêmico desenvolvido em equipe, 2º lugar.**
-> Minha atuação: Front-end Lead & Scrum Master.
+> Projeto acadêmico desenvolvido em equipe, 2º lugar.
+> Minha atuação: Front-end Lead e Scrum Master.
 > Repositório original da equipe: [guifigueireedo/benevo-project](https://github.com/guifigueireedo/benevo-project)
 
-Sistema de gestão de doações para ONGs, com controle de estoque, recebimento e distribuição de itens entre doadores e beneficiários.
+## Resumo
 
-🔗 **Demo (somente frontend):** [benevo-demo.vercel.app/demo.html](https://benevo-demo.vercel.app/demo.html)
+O Benevo organiza a doação de roupas, calçados e brinquedos para ONGs. Quem doa registra o item, a ONG confere o estoque e quem precisa reserva e retira. Cada papel tem sua própria área, com navegação pensada para celular e computador.
 
-![Captura de tela do Benevo](docs/img/preview.png)
+## Links principais
 
-## 🧱 Estrutura do projeto
+- 🔗 Site: [benevo-demo.vercel.app](https://benevo-demo.vercel.app/)
+- 📦 Código da equipe: [guifigueireedo/benevo-project](https://github.com/guifigueireedo/benevo-project)
 
-```
-benevo-main/
-├── backend/     → API em Java + Spring Boot + MongoDB
-└── frontend/    → Interface web em HTML, CSS e JavaScript puro
-```
+## Captura de tela
 
-## 🛠️ Tecnologias usadas
+![Painel do doador](docs/img/preview.png)
 
-**Backend**
-- ☕ Java 17
-- 🍃 Spring Boot 3.3.3 (Web, Security, Data MongoDB)
-- 🍃 MongoDB
-- 🧩 Lombok
-- 📦 Maven
+## Sobre
 
-**Frontend**
-- 🌐 HTML5
-- 🎨 CSS3
-- ⚡ JavaScript (puro, sem framework)
+O site é a interface completa do sistema, rodando só no navegador, com dados de exemplo em memória. Não é preciso criar conta: a tela inicial pede para escolher quem você quer ser.
 
-## 📡 Endpoints da API
+- 3 áreas: doador, beneficiário e equipe da ONG
+- 19 telas, com rotas por hash (`#/doador/doar`, `#/ong/estoque`)
+- 7 ONGs de exemplo no mapa da Região Metropolitana do Recife
+- 27 fotos reais de itens no catálogo, com créditos em [`frontend/img/CREDITOS.md`](frontend/img/CREDITOS.md)
+- Layout responsivo, com barra de abas no celular e menu lateral na ONG
+
+## Áreas do site
+
+| Área | O que a pessoa faz |
+|---|---|
+| Doador | Vê o resumo e o impacto das doações, registra um novo item e acompanha o que já doou |
+| Beneficiário | Busca no catálogo, reserva itens e acompanha os pedidos com o código de retirada |
+| ONG | Cadastra pessoas, controla o estoque, confirma retiradas e consulta relatórios |
+| ONGs no mapa | Doador e beneficiário encontram a ONG mais próxima e veem o endereço e o horário |
+
+## Decisões de design
+
+- Azul `#1f365c`, areia `#d9b38c` e amarelo de destaque, a mesma identidade do logo
+- Logo em Shrikhand, títulos em Gabarito e textos em Instrument Sans
+- Ícones Phosphor, copiados só os usados, sem dependência extra
+- Mapa em 2D com MapLibre, limitado à Região Metropolitana para não consumir dados à toa
+- Sem framework e sem etapa de build: arquivos servidos como estão
+
+## Endpoints da API
+
+A API em Spring Boot fica na pasta `backend/`. O site ainda não chama essa API.
 
 | Recurso | Método | Rota |
 |---|---|---|
@@ -55,92 +70,113 @@ benevo-main/
 | Item | `PUT` | `/item/atualizar/{id}` |
 | Item | `DELETE` | `/item/deletar/{id}` |
 | Item | `PUT` | `/item/resgatar/{itemId}` |
-| Admin / Relatórios | `GET` | `/admin/ultimos-doadores` |
-| Admin / Relatórios | `GET` | `/admin/ultimos-beneficiarios` |
-| Admin / Relatórios | `GET` | `/admin/ultimas-doacoes` |
+| Administração | `GET` | `/admin/ultimos-doadores` |
+| Administração | `GET` | `/admin/ultimos-beneficiarios` |
+| Administração | `GET` | `/admin/ultimas-doacoes` |
 
-## 🚀 Como rodar o projeto localmente
+## Stack
 
-### Pré-requisitos
-- Java 17+
-- Maven
-- Uma instância do MongoDB (local ou Atlas)
+**Frontend**
+- HTML, CSS e JavaScript com módulos ES, sem framework e sem bundler
+- [MapLibre GL JS](https://maplibre.org/) 5.24.1 e tiles do [OpenFreeMap](https://openfreemap.org/)
+- [Phosphor Icons](https://phosphoricons.com/)
+- Fontes do [Google Fonts](https://fonts.google.com/)
 
-### 1. Configurar o banco de dados
-Por segurança, o arquivo `application.properties` com a credencial real do banco **não está incluído no repositório**. Em vez disso, existe um arquivo de exemplo:
+**Backend**
+- [Java](https://openjdk.org/) 17
+- [Spring Boot](https://spring.io/projects/spring-boot) 3.3.3 (Web, Security, Data MongoDB)
+- [MongoDB](https://www.mongodb.com/)
+- [Lombok](https://projectlombok.org/)
+- [Maven](https://maven.apache.org/)
+
+Não usa React, Vue, TypeScript nem Node.js no projeto.
+
+## Requisitos
+
+- Python 3 (ou qualquer servidor de arquivos estáticos) para o site
+- Conexão com a internet, porque fontes, MapLibre e mapa vêm de CDN
+- Para o backend: Java 17, Maven e uma instância do MongoDB
+
+## Como rodar localmente
+
+### Site
+
+```bash
+git clone https://github.com/joaobatis1a/benevo.git
+cd benevo/frontend
+python -m http.server 5500
 ```
-backend/src/main/resources/application.properties.example
-```
-Copie esse arquivo, renomeie para `application.properties` (mesma pasta) e preencha com uma URI de conexão válida do MongoDB:
+
+Abra `http://localhost:5500`. A tela inicial mostra as três contas para entrar. O site precisa ser servido por HTTP, abrir o arquivo direto com `file://` não funciona.
+
+### Backend
+
+Copie `backend/src/main/resources/application.properties.example` para `application.properties` na mesma pasta e preencha a URI do MongoDB:
+
 ```properties
 spring.data.mongodb.uri=mongodb+srv://SEU_USUARIO:SUA_SENHA@SEU_CLUSTER.mongodb.net/benevo?retryWrites=true&w=majority
 ```
-> ⚠️ **Sem essa credencial preenchida, o backend não sobe.** Se você não tem acesso ao banco de dados do projeto, peça a URI de conexão para quem administra o MongoDB Atlas do Benevo, ou configure sua própria instância (local ou um cluster gratuito no Atlas).
 
-> ⚠️ **Importante:** nunca deixe usuário e senha reais commitados nesse arquivo. Use variáveis de ambiente ou um arquivo `application-local.properties` ignorado pelo Git.
+Depois rode:
 
-### 2. Rodar o backend
 ```bash
 cd backend
-./mvnw spring-boot:run
+mvn spring-boot:run
 ```
-O servidor sobe por padrão em `http://localhost:8080`.
 
-### 3. Rodar o frontend
-O frontend é HTML/CSS/JS puro, não precisa de build. Basta servir a pasta `frontend/`:
-```bash
-cd frontend
-python3 -m http.server 5500
+A API sobe em `http://localhost:8080`. Sem a URI do banco, o backend não inicia. O `application.properties` fica fora do Git para não expor credenciais.
+
+## Deploy
+
+O site é estático e publicado na Vercel. O arquivo [`vercel.json`](vercel.json) aponta a pasta `frontend/` como saída, então não há comando de build.
+
+## Estrutura
+
 ```
-Depois acesse `http://localhost:5500`.
+benevo/
+├── backend/            API em Java, Spring Boot e MongoDB
+│   └── src/
+├── docs/img/           captura de tela usada neste README
+├── frontend/           site completo, sem build
+│   ├── index.html      página única
+│   ├── app.js          telas, rotas, mapa e dados de exemplo
+│   ├── icons.js        ícones Phosphor usados
+│   ├── styles.css      estilos
+│   ├── img/            fotos dos itens e créditos
+│   └── assets/         logo e favicon
+└── vercel.json         pasta de saída da Vercel
+```
 
-> O frontend está configurado para chamar a API em `http://localhost:8080` (arquivo `frontend/assets/js/services/api.js`, constante `API_BASE_URL`). Se o backend rodar em outra porta ou endereço, atualize essa constante.
+## Status
 
-## 🔒 Segurança
-Este projeto usa Spring Security para proteger rotas autenticadas via token. Certifique-se de nunca expor credenciais de banco de dados, chaves ou tokens em arquivos versionados no Git.
+- ✅ Site com as áreas de doador, beneficiário e ONG
+- ✅ Mapa de ONGs da Região Metropolitana do Recife
+- ✅ API REST com cadastro, login e gestão de itens
+- 🚧 Ligar o site à API
+- 🚧 Hospedar o backend e o banco
 
----
+## Créditos
 
-## 🌐 Demo (somente frontend) no Vercel
+Equipe do projeto original, conforme o [repositório da equipe](https://github.com/guifigueireedo/benevo-project):
 
-Este repositório também pode ser publicado como uma **demo visual** no Vercel, mostrando apenas a interface (`frontend/`), sem o backend.
+- [Arthur Figueiredo](https://github.com/guifigueireedo)
+- [Ana Beatriz Ferreira](https://github.com/anabeatrizlsf)
+- [guiaraujoo](https://github.com/guiaraujoo)
+- [Dheferson541](https://github.com/Dheferson541)
+- [Pedro Bezerra Velôso](https://github.com/peubzrr07)
+- [Enrico Reno](https://github.com/enrico-rns06)
+- [José Henrique Amaral](https://github.com/riqueamrl7)
 
-### ⚠️ O que funciona
-- Navegação entre as páginas (`index.html`, `cadastro-doador.html`, `dashboard-admin.html`, etc.)
-- Layout, estilos e responsividade
-
-### ⚠️ O que NÃO funciona
-- Login, cadastro e qualquer ação que dependa da API (o frontend tenta chamar `http://localhost:8080`, que não existe em produção)
-- Dados salvos no MongoDB
-- Qualquer requisição feita via `frontend/assets/js/services/api.js`
-
-Ou seja: essa demo serve para **mostrar a interface**, e não o sistema funcionando de ponta a ponta.
-
-### 🚀 Como fazer o deploy no Vercel
-
-**Opção A, usando o `vercel.json` (recomendado)**
-1. Suba este repositório (com o `vercel.json` na raiz) para o GitHub.
-2. No Vercel, importe o repositório normalmente.
-3. O `vercel.json` já diz pro Vercel usar a pasta `frontend/` como saída, não precisa mexer em Root Directory.
-4. Deploy.
-
-**Opção B, configurando manualmente no painel**
-1. No Vercel, ao importar o projeto, vá em **Root Directory** e selecione `frontend`.
-2. Não defina Build Command nem Output Directory (deixe em branco), é HTML puro, sem build.
-3. Deploy.
-
-### 🔧 Para uma demo 100% funcional (com backend)
-Seria necessário:
-1. Hospedar o backend Spring Boot em um serviço compatível (Render, Railway, Fly.io etc.; o Vercel não roda Java).
-2. Hospedar o banco MongoDB (ex: MongoDB Atlas, tem plano grátis).
-3. Trocar a constante `API_BASE_URL` em `frontend/assets/js/services/api.js` (atualmente `http://localhost:8080`) para a URL pública do backend hospedado.
-4. Fazer o redeploy do frontend no Vercel.
+Fotos dos itens do Wikimedia Commons, com autoria e licença em [`frontend/img/CREDITOS.md`](frontend/img/CREDITOS.md). Mapa de [OpenFreeMap](https://openfreemap.org/) e dados do [OpenStreetMap](https://www.openstreetmap.org/copyright).
 
 ## Autor
 
-**João Batista Neto**
-Front-end Lead & Scrum Master
+**João Batista Neto**, desenvolvedor front-end.
 
 - GitHub: [@joaobatis1a](https://github.com/joaobatis1a)
 - LinkedIn: [joao-batista-silva-neto](https://linkedin.com/in/joao-batista-silva-neto)
-- E-mail: [profissionalba1is1a@gmail.com](mailto:profissionalba1is1a@gmail.com)
+- E-mail: profissionalba1is1a@gmail.com
+
+## Licença
+
+Sem licença definida, código publicado para estudo e portfólio.

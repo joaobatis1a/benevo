@@ -1,0 +1,4 @@
+# Copie este arquivo para "application.properties" (mesma pasta) e preencha com suas credenciais reais.
+# NUNCA commite o application.properties com credenciais verdadeiras no Git.
+
+spring.data.mongodb.uri=mongodb+srv://SEU_USUARIO:SUA_SENHA@SEU_CLUSTER.mongodb.net/benevo?retryWrites=true&w=majority

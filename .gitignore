@@ -8,5 +8,4 @@ backend/*.iml
 .env
 .venv
 
-resources/
-application.properties
+backend/src/main/resources/application.properties

@@ -1,5 +1,5 @@
-// Benevo · protótipo: entrada por conta + área do doador. Tudo em memória.
-import { ph } from "./icons.js?v=68";
+// Benevo: entrada por conta e áreas de doador, beneficiário e ONG. Tudo em memória.
+import { ph } from "./icons.js?v=70";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const $ = (s, r = document) => r.querySelector(s);
