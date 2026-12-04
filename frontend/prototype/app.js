@@ -1,5 +1,5 @@
 // Benevo · protótipo: entrada por conta + área do doador. Tudo em memória.
-import { ph } from "./icons.js?v=27";
+import { ph } from "./icons.js?v=28";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const $ = (s, r = document) => r.querySelector(s);
@@ -295,7 +295,8 @@ function shell(active, body) {
   <main class="page">${body}</main>
   <nav class="tabbar" aria-label="Navegação">
     ${[["#/doador", "Resumo", "home", "house"], ["#/doador/doacoes", "Doações", "doacoes", "squares-four"], ["#/doador/doar", "Doar", "doar", "gift"], ["#/doador/impacto", "Impacto", "impacto", "chart-bar"], ["#/doador/perfil", "Perfil", "perfil", "user-circle"]]
-      .map(([h, l, k, ic]) => `<a class="tabbar__i ${k === "doar" ? "tabbar__i--main" : ""}" href="${h}" ${active === k ? 'aria-current="page"' : ""}><span class="tabbar__ico">${ph(ic, 24)}</span>${l}</a>`).join("")}
+      .map(([h, l, k, ic]) => `<a class="tabbar__i" href="${h}" ${active === k ? 'aria-current="page"' : ""}><span class="tabbar__ico">${ph(ic, 24)}</span>${l}</a>`).join("")}
+    <span class="tabbar__ind" aria-hidden="true"></span>
   </nav>`;
 }
 
@@ -554,6 +555,25 @@ function paint() {
   document.body.classList.toggle("in-app", view !== entry);
   window.scrollTo(0, 0);
   after(view);
+  slideTabIndicator();
+}
+
+/* Barrinha da barra inferior: desliza da aba anterior até a atual */
+let lastTab = null;
+function slideTabIndicator() {
+  const tb = document.querySelector(".tabbar"), ind = tb?.querySelector(".tabbar__ind");
+  if (!ind || !tb.offsetWidth) return;
+  const items = [...tb.querySelectorAll(".tabbar__i")];
+  const cur = items.findIndex((a) => a.hasAttribute("aria-current"));
+  const x = (i) => items[i].offsetLeft + items[i].offsetWidth / 2;
+  if (cur < 0) { ind.style.opacity = "0"; return; }
+  const from = lastTab ?? cur;
+  ind.style.transition = "none";
+  ind.style.transform = `translateX(${x(from)}px)`;
+  ind.getBoundingClientRect();
+  ind.style.transition = "";
+  requestAnimationFrame(() => { ind.style.transform = `translateX(${x(cur)}px)`; });
+  lastTab = cur;
 }
 function render() {
   if (document.startViewTransition && !reduce) document.startViewTransition(paint);

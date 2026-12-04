@@ -1051,3 +1051,11 @@ html, body { overflow-x: hidden; }
   .tabbar__i--main .tabbar__ico, .tabbar__i--main[aria-current="page"] .tabbar__ico { width: 40px; height: 28px; border-radius: 99px; background: rgba(243,183,58,.28); color: var(--navy); transition: background-color 320ms var(--ease); }
   .tabbar__i--main:hover .tabbar__ico, .tabbar__i--main[aria-current="page"] .tabbar__ico { background: rgba(243,183,58,.5); }
 }
+
+/* ===== Barra inferior: sem destaque no Doar, barrinha que desliza ===== */
+@media (max-width: 760px) {
+  .tabbar__i::before { display: none; }
+  .tabbar__i--main .tabbar__ico, .tabbar__i--main:hover .tabbar__ico, .tabbar__i--main[aria-current="page"] .tabbar__ico { background: none; }
+  .tabbar__ind { position: absolute; top: 0; left: -12px; width: 24px; height: 3px; border-radius: 0 0 3px 3px; background: var(--navy); pointer-events: none; transition: transform 480ms cubic-bezier(.65, 0, .25, 1); }
+}
+@media (prefers-reduced-motion: reduce) { .tabbar__ind { transition: none; } }
