@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Benevo · Protótipo da nova interface</title>
   <meta name="theme-color" content="#0e1d34" />
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=40" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=68" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Shrikhand&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="prototype.css?v=40" />
+  <link rel="preconnect" href="https://tiles.openfreemap.org" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous" />
+  <link rel="stylesheet" href="prototype.css?v=68" />
 </head>
 <body>
   <div class="bgdeco" aria-hidden="true">
@@ -27,6 +29,7 @@
   <div id="root"></div>
 
   <div id="toasts" class="toasts" aria-live="polite"></div>
-  <script type="module" src="app.js?v=40"></script>
+  <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
+  <script type="module" src="app.js?v=68"></script>
 </body>
 </html>
