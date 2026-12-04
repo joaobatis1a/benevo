@@ -137,6 +137,7 @@ benevo/
 ├── backend/            API em Java, Spring Boot e MongoDB
 │   └── src/
 ├── docs/img/           captura de tela usada neste README
+├── LICENSE             licença MIT
 ├── frontend/           site completo, sem build
 │   ├── index.html      página única
 │   ├── app.js          telas, rotas, mapa e dados de exemplo
@@ -179,4 +180,4 @@ Fotos dos itens do Wikimedia Commons, com autoria e licença em [`frontend/img/C
 
 ## Licença
 
-Sem licença definida, código publicado para estudo e portfólio.
+Distribuído sob a licença MIT. Veja o arquivo [`LICENSE`](LICENSE).
