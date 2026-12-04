@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-fonts="a">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Benevo · Protótipo da nova interface</title>
+  <meta name="theme-color" content="#0e1d34" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=26" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Shrikhand&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="prototype.css?v=26" />
+</head>
+<body>
+  <div class="bgdeco" aria-hidden="true">
+    <span class="bgdeco__blob bgdeco__blob--a"></span><span class="bgdeco__blob bgdeco__blob--b"></span><span class="bgdeco__blob bgdeco__blob--c"></span>
+    <svg class="bgdeco__threads" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round">
+      <path d="M-60 180 C 220 60, 420 320, 720 190 S 1240 40, 1680 210"/>
+      <path d="M-60 300 C 260 180, 460 440, 760 310 S 1260 160, 1680 330"/>
+      <path d="M-60 760 C 240 640, 520 900, 840 770 S 1320 640, 1680 780"/>
+      <path d="M-60 880 C 280 760, 560 1020, 880 890 S 1340 760, 1680 900"/>
+      <path d="M1180 -40 C 1100 200, 1380 360, 1260 620 S 1500 900, 1440 1060"/>
+    </svg>
+  </div>
+  <div id="root"></div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script type="module" src="app.js?v=26"></script>
+</body>
+</html>
