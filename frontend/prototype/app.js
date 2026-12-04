@@ -1,5 +1,5 @@
 // Benevo · protótipo: entrada por conta + área do doador. Tudo em memória.
-import { ph } from "./icons.js?v=28";
+import { ph } from "./icons.js?v=40";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const $ = (s, r = document) => r.querySelector(s);
@@ -37,14 +37,51 @@ const state = {
     { id: 13, nome: "Blocos de madeira", cat: "brinquedo", tam: "Grande", cond: 5, status: "Doado", dias: 140, resgate: 4, img: "img/blocos-madeira.jpg", desc: "" },
     { id: 14, nome: "Camiseta preta estampada", cat: "roupa", tam: "M", cond: 4, status: "Doado", dias: 160, resgate: 5, img: "img/camiseta-estampada.jpg", desc: "" },
   ],
+  others: [
+    { id: 202, nome: "Urso de pelúcia com cachecol", cat: "brinquedo", tam: "Médio", cond: 5, status: "Disponível", dias: 0, img: "img/urso-cachecol.jpg", doador: "Júlia", bairro: "Graças", desc: "Lavado e cheiroso, cachecol de tricô." },
+    { id: 201, nome: "Carrinho de pedal amarelo", cat: "brinquedo", tam: "Grande", cond: 4, status: "Disponível", dias: 1, img: "img/carrinho-pedal.jpg", doador: "Marcos", bairro: "Casa Forte", desc: "Pedais e volante funcionando. Para 3 a 6 anos." },
+    { id: 211, nome: "Carrinho azul de brinquedo", cat: "brinquedo", tam: "Pequeno", cond: 4, status: "Disponível", dias: 1, img: "img/carrinho-azul.jpg", doador: "Lucas", bairro: "Várzea", desc: "" },
+    { id: 205, nome: "Sandália infantil rosa", cat: "calcado", tam: "28", cond: 3, status: "Disponível", dias: 2, img: "img/sandalia-rosa.jpg", doador: "Paulo", bairro: "Torre", desc: "Velcro firme, sola com algum desgaste." },
+    { id: 208, nome: "Castelo de madeira", cat: "brinquedo", tam: "Grande", cond: 4, status: "Disponível", dias: 2, img: "img/castelo-madeira.jpg", doador: "Marcos", bairro: "Casa Forte", desc: "Ponte levadiça e torres encaixáveis." },
+    { id: 203, nome: "Suéter listrado de tricô", cat: "roupa", tam: "M", cond: 4, status: "Disponível", dias: 3, img: "img/sueter-listrado.jpg", doador: "Renata", bairro: "Espinheiro", corTxt: "Bege e marrom", desc: "Quentinho, sem bolinhas." },
+    { id: 206, nome: "Vestido branco infantil", cat: "roupa", tam: "P", cond: 5, status: "Disponível", dias: 4, img: "img/vestido-branco.jpg", doador: "Fernanda", bairro: "Madalena", corTxt: "Branco", desc: "Usado uma vez, numa festa." },
+    { id: 207, nome: "Vestido rosa de festa", cat: "roupa", tam: "P", cond: 4, status: "Disponível", dias: 6, img: "img/vestido-rosa.jpg", doador: "Beatriz", bairro: "Aflitos", corTxt: "Rosa e preto", desc: "" },
+    { id: 204, nome: "Sapatinho de tricô", cat: "calcado", tam: "18", cond: 5, status: "Disponível", dias: 7, img: "img/sapatinho-trico.jpg", doador: "Júlia", bairro: "Graças", desc: "Feito à mão, nunca usado." },
+    { id: 209, nome: "Blocos de montar", cat: "brinquedo", tam: "Médio", cond: 5, status: "Disponível", dias: 8, img: "img/blocos-montar.jpg", doador: "Helena", bairro: "Derby", desc: "Caixa completa, com tampa." },
+    { id: 210, nome: "Quebra-cabeça Jumbo", cat: "brinquedo", tam: "Médio", cond: 3, status: "Disponível", dias: 10, img: "img/quebra-cabeca-jumbo.jpg", doador: "Tiago", bairro: "Pina", desc: "Caixa antiga, todas as peças." },
+  ],
+  bProfile: { nome: "Carla Mendes", email: "carla@exemplo.com", telefone: "(81) 98888-1111", bairro: "Ibura", cidade: "Recife", desde: "janeiro de 2026", foto: "",
+    familia: [{ nome: "Lia", idade: 6, roupa: "P", calcado: "28" }, { nome: "Davi", idade: 9, roupa: "M", calcado: "32" }] },
+  pedidos: [
+    { id: 2, code: "BNV-4821", ha: 2, ativo: true },
+    { id: 7, code: "BNV-3307", ha: 40, ativo: false },
+    { id: 8, code: "BNV-2954", ha: 52, ativo: false },
+    { id: 6, code: "BNV-2210", ha: 38, ativo: false },
+  ],
+  bFilter: { cat: "todas", tm: "todos", ord: "novos", q: "" },
+  bPrefs: { tamanho: true, prazo: true },
   filter: { cat: "todas", status: "todos", q: "" },
   period: 90, goal: 5, editProfile: false, prefs: { email: true, bairro: true, resumo: false },
 };
+const ONGS = [
+  { id: "esperanca", nome: "Casa Esperança", bairro: "Boa Vista", end: "Rua da Aurora, 120 · Boa Vista", horario: "Seg. a sex., das 9h às 17h" },
+  { id: "vestir", nome: "Vestir Recife", bairro: "Várzea", end: "Av. Caxangá, 2300 · Várzea", horario: "Ter. a sáb., das 10h às 16h" },
+  { id: "abraco", nome: "Projeto Abraço", bairro: "Recife Antigo", end: "Rua do Bom Jesus, 45 · Recife Antigo", horario: "Seg. a qui., das 8h às 14h" },
+];
+const ONG_OF = { 9: "esperanca", 1: "esperanca", 2: "esperanca", 15: "esperanca", 4: "esperanca", 6: "esperanca", 7: "esperanca", 8: "esperanca",
+  5: "vestir", 10: "vestir", 11: "vestir", 12: "vestir", 13: "vestir", 3: "abraco", 14: "abraco", 16: "abraco",
+  202: "esperanca", 201: "esperanca", 205: "esperanca", 203: "esperanca", 206: "esperanca", 208: "vestir", 207: "vestir", 204: "vestir", 209: "abraco", 210: "abraco", 211: "abraco" };
+[...state.items, ...state.others].forEach((i) => { i.ong = ONG_OF[i.id]; });
+state.others.find((i) => i.id === 204).status = "Reservado";
+state.pedidos.push({ id: 204, code: "BNV-5120", ha: 1, ativo: true }, { id: 12, code: "BNV-1876", ha: 120, ativo: false }, { id: 14, code: "BNV-1432", ha: 160, ativo: false });
+state.ong = { doador: "esperanca", beneficiario: "esperanca" };
+const ong = () => ONGS.find((o) => o.id === state.ong[state.session || "doador"]);
+const mine = () => state.items.filter((i) => i.ong === ong().id);
 let nextId = 100;
 const since = (d) => (d < 1 ? "agora" : d === 1 ? "ontem" : d < 7 ? `há ${d} dias` : d < 30 ? `há ${Math.round(d / 7)} sem.` : `há ${Math.round(d / 30)} ${Math.round(d / 30) === 1 ? "mês" : "meses"}`);
 const statusClass = (s) => (s === "Disponível" ? "ok" : s === "Reservado" ? "warn" : "done");
 const initials = (n) => n.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-const count = (f) => state.items.filter(f).length;
+const count = (f) => mine().filter(f).length;
 
 /* ---------- Fotos (ilustrações geradas; o upload do doador substitui) ---------- */
 function shape(cat, c) {
@@ -124,9 +161,10 @@ function moveInk() {
 }
 
 /* Modal */
-function modal(html, onMount) {
+function modal(html, onMount, opts = {}) {
   const el = document.createElement("div");
-  el.className = "modal"; el.innerHTML = `<div class="modal__box" role="dialog" aria-modal="true">${html}</div>`;
+  el.className = "modal" + (opts.full ? " modal--full" : "");
+  el.innerHTML = `<div class="modal__box" role="dialog" aria-modal="true" tabindex="-1">${opts.full ? `<button class="x" type="button" data-close aria-label="Fechar">${ph("x", 24)}</button>` : ""}${html}</div>`;
   document.body.append(el);
   document.body.style.overflow = "hidden";
   requestAnimationFrame(() => el.classList.add("is-open"));
@@ -135,7 +173,7 @@ function modal(html, onMount) {
   document.addEventListener("keydown", key);
   el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("[data-close]")) close(); });
   onMount?.(el, close);
-  $("[data-close]", el)?.focus();
+  (opts.full ? $(".modal__box", el) : $("[data-close]", el))?.focus({ preventScroll: true });
   return close;
 }
 
@@ -146,12 +184,11 @@ function openItem(id) {
     <div class="detail">
       <div class="detail__media">${photo(it)}</div>
       <div class="detail__body">
-        <button class="x" data-close aria-label="Fechar">${ph("x", 22)}</button>
         <span class="status status--${statusClass(it.status)}">${it.status}</span>
         <h2>${esc(it.nome)}</h2>
         <dl class="facts">
           <div><dt>Tipo</dt><dd>${c.label}</dd></div><div><dt>Tamanho</dt><dd>${esc(it.tam)}</dd></div>
-          <div><dt>Condição</dt><dd>${stars(it.cond)} <small>${CONDICOES[it.cond - 1]}</small></dd></div><div><dt>Registrado</dt><dd>${since(it.dias)}</dd></div>${it.marca ? `<div><dt>Marca</dt><dd>${esc(it.marca)}</dd></div>` : ""}${it.corTxt ? `<div><dt>Cor</dt><dd>${esc(it.corTxt)}</dd></div>` : ""}
+          <div><dt>Condição</dt><dd>${stars(it.cond)} <small>${CONDICOES[it.cond - 1]}</small></dd></div><div><dt>Registrado</dt><dd>${since(it.dias)}</dd></div><div><dt>ONG</dt><dd>${esc(ONGS.find((o) => o.id === it.ong)?.nome || "")}</dd></div>${it.marca ? `<div><dt>Marca</dt><dd>${esc(it.marca)}</dd></div>` : ""}${it.corTxt ? `<div><dt>Cor</dt><dd>${esc(it.corTxt)}</dd></div>` : ""}
         </dl>
         ${it.desc ? `<p class="detail__desc">${esc(it.desc)}</p>` : ""}
         <div class="detail__actions">
@@ -165,7 +202,7 @@ function openItem(id) {
       close(); confirmDelete(it);
     });
     $('[data-act="edit"]', el).addEventListener("click", () => { close(); editItem(it); });
-  });
+  }, { full: true });
 }
 function confirmDelete(it) {
   modal(`<div class="confirm"><h2>Excluir “${esc(it.nome)}”?</h2><p>O item sai da sua lista e do catálogo. Isso não pode ser desfeito.</p>
@@ -176,7 +213,6 @@ function confirmDelete(it) {
 function editItem(it) {
   const cur = { foto: it.foto || "", img: it.img || "" };
   modal(`<form class="editor" novalidate>
-    <button type="button" class="x" data-close aria-label="Fechar">${ph("x", 22)}</button>
     <div class="editor__left">
       <div class="editor__pic" id="ep"></div>
       <div class="editor__btns">
@@ -209,7 +245,7 @@ function editItem(it) {
       Object.assign(it, { nome: n, cat: f.cat.value, tam: f.tam.value, marca: f.marca.value.trim(), corTxt: f.corTxt.value.trim(), desc: f.desc.value.trim(), cond: +f.cond.value, foto: cur.foto, img: cur.img });
       close(); toast("Alterações salvas."); render();
     });
-  });
+  }, { full: true });
 }
 
 /* Estrelas interativas */
@@ -271,31 +307,96 @@ function entry() {
 }
 
 /* ---------- Estrutura da área do doador ---------- */
+const ROLES = {
+  doador: { base: "#/doador", label: "Doadora", prof: () => state.profile, cta: ["/doar", "Doar um item"],
+    nav: [["", "Resumo", "home"], ["/doacoes", "Minhas doações", "doacoes"], ["/impacto", "Impacto", "impacto"]],
+    tabs: [["", "Resumo", "home", "house"], ["/doacoes", "Doações", "doacoes", "squares-four"], ["/doar", "Doar", "doar", "gift"], ["/impacto", "Impacto", "impacto", "chart-bar"]] },
+  beneficiario: { base: "#/beneficiario", label: "Beneficiária", prof: () => state.bProfile, cta: null,
+    nav: [["", "Início", "bhome"], ["/catalogo", "Catálogo", "catalogo"], ["/pedidos", "Meus pedidos", "pedidos"]],
+    tabs: [["", "Início", "bhome", "house"], ["/catalogo", "Catálogo", "catalogo", "magnifying-glass"], ["/pedidos", "Pedidos", "pedidos", "package"]] },
+};
+const me = () => ROLES[state.session || "doador"].prof();
+const mobileMQ = matchMedia("(max-width: 760px)");
+function pickOng(id) {
+  if (id === state.ong[state.session]) return;
+  state.ong[state.session] = id;
+  state.filter = { cat: "todas", status: "todos", q: "" };
+  state.bFilter = { cat: "todas", tm: "todos", ord: "novos", q: "" };
+  toast("Agora você está na " + ong().nome + ".");
+  render();
+}
+function openOngSheet() {
+  const cur = ong().id;
+  const el = document.createElement("div");
+  el.className = "sheet";
+  el.innerHTML = `<div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Escolher ONG">
+    <button class="sheet__grab" type="button" aria-label="Fechar"><i></i></button>
+    <div class="sheet__head"><h2>Escolher ONG</h2><button class="x" type="button" data-sheet-x aria-label="Fechar">${ph("x", 24)}</button></div>
+    <label class="sheet__search">${ph("magnifying-glass", 22)}<input type="search" placeholder="Buscar ONG" autocomplete="off" aria-label="Buscar ONG"></label>
+    <ul class="sheet__list"></ul></div>`;
+  document.body.append(el);
+  document.body.style.overflow = "hidden";
+  const panel = $(".sheet__panel", el), list = $(".sheet__list", el), grab = $(".sheet__grab", el);
+  const rows = (q = "") => {
+    const l = ONGS.filter((o) => (o.nome + " " + o.bairro).toLowerCase().includes(q.trim().toLowerCase()));
+    list.innerHTML = l.length
+      ? l.map((o) => `<li><button class="sheet__row ${o.id === cur ? "is-current" : ""}" type="button" data-pick="${o.id}">${ph("map-pin", 24)}<span><b>${esc(o.nome)}</b><small>${esc(o.bairro)}, Recife</small></span>${o.id === cur ? ph("check", 22) : ""}</button></li>`).join("")
+      : `<li class="sheet__empty">Nenhuma ONG encontrada.</li>`;
+  };
+  rows();
+  let closed = false;
+  const key = (e) => e.key === "Escape" && close();
+  const close = () => {
+    if (closed) return; closed = true;
+    el.classList.remove("is-open"); document.body.style.overflow = "";
+    document.removeEventListener("keydown", key);
+    setTimeout(() => el.remove(), reduce ? 0 : 460);
+  };
+  document.addEventListener("keydown", key);
+  $("input", el).addEventListener("input", (e) => rows(e.target.value));
+  list.addEventListener("click", (e) => { const b = e.target.closest("[data-pick]"); if (b) { pickOng(b.dataset.pick); close(); } });
+  el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("[data-sheet-x]")) close(); });
+  /* arrastar a alça para baixo fecha a folha */
+  let y0 = null, dy = 0;
+  grab.addEventListener("pointerdown", (e) => { y0 = e.clientY; dy = 0; grab.setPointerCapture(e.pointerId); panel.classList.add("is-drag"); });
+  grab.addEventListener("pointermove", (e) => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); panel.style.transform = `translateY(${dy}px)`; });
+  const end = () => { if (y0 === null) return; y0 = null; panel.classList.remove("is-drag"); panel.style.transform = ""; if (dy > 110) close(); };
+  grab.addEventListener("pointerup", end); grab.addEventListener("pointercancel", end);
+  grab.addEventListener("click", () => { if (dy < 6) close(); });
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-open")));
+}
 function shell(active, body) {
-  const p = state.profile;
-  const link = (h, label, key) => `<a href="${h}" ${active === key ? 'aria-current="page"' : ""}>${label}</a>`;
+  const R = ROLES[state.session || "doador"], p = R.prof();
+  const cur = (k) => (active === k ? 'aria-current="page"' : "");
   return `
   <header class="top">
-    <a class="logo top__logo" href="#/doador">benevo</a>
+    <a class="logo top__logo" href="${R.base}">benevo</a>
     <nav class="nav" aria-label="Principal"><span class="nav__ink"></span>
-      ${link("#/doador", "Resumo", "home")}${link("#/doador/doacoes", "Minhas doações", "doacoes")}${link("#/doador/impacto", "Impacto", "impacto")}
+      ${R.nav.map(([h, l, k]) => `<a href="${R.base}${h}" ${cur(k)}>${l}</a>`).join("")}
     </nav>
-    <a class="btn btn--sun top__cta" href="#/doador/doar">Doar um item</a>
+    ${R.cta ? `<a class="btn btn--sun top__cta" href="${R.base}${R.cta[0]}">${R.cta[1]}</a>` : ""}
+    <div class="ongsw">
+      <button class="ongsw__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Trocar de ONG. Atual: ${esc(ong().nome)}">
+        <span class="ongsw__ico">${ph("buildings", 20)}</span><span class="ongsw__txt"><small>ONG</small><b>${esc(ong().nome)}</b></span><span class="ongsw__chev" aria-hidden="true"></span>
+      </button>
+      <div class="menu ongmenu" role="menu">
+        ${ONGS.map((o) => `<button class="menu__item ongopt" role="menuitemradio" aria-checked="${o.id === ong().id}" data-ong="${o.id}"><span class="ongopt__t"><b>${esc(o.nome)}</b><small>${esc(o.bairro)}</small></span>${ph("check", 18)}</button>`).join("")}
+      </div>
+    </div>
     <div class="me">
       <button class="me__btn ${active === "perfil" ? "is-here" : ""}" type="button" aria-haspopup="true" aria-expanded="false">
-        <span class="me__avatar">${initials(p.nome)}</span>
-        <span class="me__text"><strong>${esc(p.nome)}</strong><small>Doadora</small></span>
+        <span class="me__avatar">${p.foto ? `<img src="${esc(p.foto)}" alt="">` : initials(p.nome)}</span>
+        <span class="me__text"><strong>${esc(p.nome)}</strong><small>${R.label}</small></span>
       </button>
       <div class="menu" role="menu">
-        <a class="menu__item" role="menuitem" href="#/doador/perfil">${ph("user-circle", 20)}Meu perfil</a>
+        <a class="menu__item" role="menuitem" href="${R.base}/perfil">${ph("user-circle", 20)}Meu perfil</a>
         <button class="menu__item" role="menuitem" data-act="switch">${ph("swap", 20)}Trocar de conta</button>
       </div>
     </div>
   </header>
   <main class="page">${body}</main>
-  <nav class="tabbar" aria-label="Navegação">
-    ${[["#/doador", "Resumo", "home", "house"], ["#/doador/doacoes", "Doações", "doacoes", "squares-four"], ["#/doador/doar", "Doar", "doar", "gift"], ["#/doador/impacto", "Impacto", "impacto", "chart-bar"], ["#/doador/perfil", "Perfil", "perfil", "user-circle"]]
-      .map(([h, l, k, ic]) => `<a class="tabbar__i" href="${h}" ${active === k ? 'aria-current="page"' : ""}><span class="tabbar__ico">${ph(ic, 24)}</span>${l}</a>`).join("")}
+  <nav class="tabbar tabbar--${R.tabs.length}" aria-label="Navegação">
+    ${R.tabs.map(([h, l, k, ic]) => `<a class="tabbar__i" href="${R.base}${h}" ${cur(k)}><span class="tabbar__ico">${ph(ic, 24)}</span>${l}</a>`).join("")}
     <span class="tabbar__ind" aria-hidden="true"></span>
   </nav>`;
 }
@@ -305,7 +406,7 @@ const BUBS = [[30, 30, 34], [68, 22, 24], [72, 55, 28], [36, 70, 22], [12, 58, 1
 
 function home() {
   const disp = count((i) => i.status === "Disponível"), res = count((i) => i.status === "Reservado"), doado = count((i) => i.status === "Doado");
-  const recent = state.items.slice().sort((a, b) => a.dias - b.dias);
+  const recent = mine().slice().sort((a, b) => a.dias - b.dias);
   const m = recent.slice(0, BUBS.length);
   return shell("home", `
     <section class="welcome reveal">
@@ -335,13 +436,13 @@ function home() {
 
 function doacoes() {
   const f = state.filter;
-  const list = state.items.filter((i) => (f.cat === "todas" || i.cat === f.cat) && (f.status === "todos" || i.status === f.status) && i.nome.toLowerCase().includes(f.q.toLowerCase()));
+  const list = mine().filter((i) => (f.cat === "todas" || i.cat === f.cat) && (f.status === "todos" || i.status === f.status) && i.nome.toLowerCase().includes(f.q.toLowerCase()));
   const stOpts = [{ v: "todos", l: "Todas as situações" }, ...["Disponível", "Reservado", "Doado"].map((s) => ({ v: s, l: s }))];
   return shell("doacoes", `
-    <section class="head reveal"><div><p class="kicker">${state.items.length} ${state.items.length === 1 ? "item registrado" : "itens registrados"}</p><h1>Minhas doações</h1></div></section>
+    <section class="head reveal"><div><p class="kicker">${mine().length} ${mine().length === 1 ? "item registrado" : "itens registrados"}</p><h1>Minhas doações</h1></div></section>
     <section class="filters reveal" style="--i:1">
       <div class="pills" role="group" aria-label="Filtrar por tipo">
-        ${[["todas", "Todas"], ...Object.entries(CATS).map(([k, c]) => [k, c.label])].map(([k, l]) => `<button class="pill" data-cat="${k}" aria-pressed="${f.cat === k}">${l}<span>${k === "todas" ? state.items.length : count((i) => i.cat === k)}</span></button>`).join("")}
+        ${[["todas", "Todas"], ...Object.entries(CATS).map(([k, c]) => [k, c.label])].map(([k, l]) => `<button class="pill" data-cat="${k}" aria-pressed="${f.cat === k}">${l}<span>${k === "todas" ? mine().length : count((i) => i.cat === k)}</span></button>`).join("")}
       </div>
       <div class="filters__end">
         <label class="searchbox">${ph("magnifying-glass", 20)}<input id="q" type="search" placeholder="Buscar pelo nome" value="${esc(f.q)}" autocomplete="off"></label>
@@ -374,10 +475,10 @@ function monthOf(daysAgo, opt = "short") {
 
 function impacto() {
   const days = state.period;
-  const inP = state.items.filter((i) => i.dias <= days);
+  const inP = mine().filter((i) => i.dias <= days);
   const doados = inP.filter((i) => i.status === "Doado");
   const total = inP.length, helped = doados.length;
-  const prev = state.items.filter((i) => i.dias > days && i.dias <= days * 2).length;
+  const prev = mine().filter((i) => i.dias > days && i.dias <= days * 2).length;
   const delta = total - prev;
   const waits = doados.filter((i) => i.resgate);
   const avgWait = waits.length ? Math.round(waits.reduce((a, i) => a + i.resgate, 0) / waits.length) : null;
@@ -431,7 +532,7 @@ function impacto() {
         </dl>
       </div>
       <figure class="given" aria-hidden="true">
-        <div class="given__grid">${mural.slice(0, 6).map((i, n) => `<span class="given__p given__p--${n}" style="--i:${n}">${photo({ ...i, id: "mu" + i.id })}<em>${esc(i.nome)}</em></span>`).join("")}</div>
+        <div class="given__grid given__grid--${Math.min(mural.length, 6)}">${mural.slice(0, 6).map((i, n) => `<span class="given__p given__p--${n}" style="--i:${n}">${photo({ ...i, id: "mu" + i.id })}<em>${esc(i.nome)}</em></span>`).join("")}</div>
       </figure>
     </section>
 
@@ -484,7 +585,7 @@ function impacto() {
 function perfil() {
   const p = state.profile, pr = state.prefs, ed = state.editProfile;
   const doado = count((i) => i.status === "Doado");
-  const vitrine = state.items.slice().sort((a, b) => a.dias - b.dias).slice(0, 4);
+  const vitrine = mine().slice().sort((a, b) => a.dias - b.dias).slice(0, 4);
   const rows = [["email", "E-mail", "envelope-simple"], ["telefone", "Telefone", "phone"], ["bairro", "Bairro", "map-pin"], ["cidade", "Cidade", "map-pin"]];
   const sw = (k, t, d) => `<label class="pref"><span><b>${t}</b><small>${d}</small></span><span class="switch"><input type="checkbox" data-pref="${k}" ${pr[k] ? "checked" : ""}><i></i></span></label>`;
   return shell("perfil", `
@@ -496,7 +597,7 @@ function perfil() {
         ${p.foto ? `<img src="${esc(p.foto)}" alt="">` : `<span>${initials(p.nome)}</span>`}<input type="file" id="pfoto" accept="image/*" hidden><span class="who__cam">${ph("camera", 24)}</span>
       </label>
       <div class="who__text"><h1>${esc(p.nome)}</h1><p>${ph("map-pin", 18)}${esc(p.bairro)}, ${esc(p.cidade)} <span class="dot"></span> Doadora desde ${p.desde}</p></div>
-      <ul class="who__stats"><li><b>${state.items.length}</b>itens doados</li><li><b>${doado}</b>pessoas ajudadas</li></ul>
+      <ul class="who__stats"><li><b>${mine().length}</b>itens doados</li><li><b>${doado}</b>pessoas ajudadas</li></ul>
     </section>
     <div class="pgrid">
       <section class="panel reveal" style="--i:2">
@@ -521,7 +622,7 @@ function perfil() {
 function doar() {
   const draft = { id: "draft", nome: "Seu item", cat: "roupa", tam: "M", cond: 4, status: "Disponível", dias: 0, cor: CATS.roupa.color };
   return shell("doar", `
-    <section class="head reveal"><div><p class="kicker">Leva um minuto</p><h1>O que você quer doar?</h1></div></section>
+    <section class="head reveal"><div><p class="kicker">Leva um minuto · vai para ${esc(ong().nome)}</p><h1>O que você quer doar?</h1></div></section>
     <div class="compose">
       <form class="compose__form" id="f" novalidate>
         <section class="fsec reveal" style="--i:1"><div class="fsec__head"><h2>Foto</h2><p>Fotos reais ajudam quem vai escolher a confiar no item.</p></div>
@@ -545,12 +646,283 @@ function doar() {
     </div>`);
 }
 
+/* ---------- Área do beneficiário ---------- */
+const PICKUP = { get lugar() { return ong().nome; }, get end() { return ong().end; }, get horario() { return ong().horario; }, prazo: 5 };
+const SHOE_SIZES = ["18", "20", "22", "24", "26", "28", "30", "32", "34", "36", "38", "40", "42"];
+const allItems = () => [...state.items, ...state.others];
+const findItem = (id) => allItems().find((x) => String(x.id) === String(id));
+const donorOf = (it) => (it.doador ? `${it.doador}, ${it.bairro}` : `${state.profile.nome.split(" ")[0]}, ${state.profile.bairro}`);
+const dateIn = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "short" });
+const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+const ativos = () => state.pedidos.filter((p) => p.ativo).map((p) => ({ ...p, it: findItem(p.id) })).filter((p) => p.it && p.it.ong === ong().id);
+const retirados = () => state.pedidos.filter((p) => !p.ativo).map((p) => ({ ...p, it: findItem(p.id) })).filter((p) => p.it && p.it.ong === ong().id);
+const left = (p) => PICKUP.prazo - p.ha;
+function fits(it) {
+  return state.bProfile.familia.filter((m) => (it.cat === "roupa" && it.tam === m.roupa) || (it.cat === "calcado" && it.tam === m.calcado)).map((m) => m.nome);
+}
+const andList = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " e " + a[a.length - 1]);
+const disponiveis = () => allItems().filter((i) => i.status === "Disponível" && i.ong === ong().id);
+
+function ocard(it, i = 0, showFit = true) {
+  const c = CATS[it.cat], f = showFit ? fits(it) : [];
+  return `<article class="gcard ocard reveal" style="--i:${i}" data-id="${it.id}" tabindex="0" role="button" aria-label="Ver ${esc(it.nome)}">
+    <div class="gcard__media">${photo(it)}<span class="gcard__see">${ph("eye", 20)}<b>Ver detalhes</b></span></div>
+    <div class="gcard__body">${f.length ? `<span class="ocard__fit">Serve para ${esc(andList(f))}</span>` : ""}<h3 class="gcard__name">${esc(it.nome)}</h3>
+      <p class="gcard__meta">${c.label} · ${esc(it.tam)} · ${since(it.dias)}</p>${stars(it.cond)}</div>
+  </article>`;
+}
+
+function bhome() {
+  const p = state.bProfile, at = ativos(), disp = disponiveis();
+  const novos = disp.slice().sort((a, b) => a.dias - b.dias).slice(0, 4);
+  const pick = (m) => {
+    const mine = disp.filter((it) => (it.cat === "roupa" && it.tam === m.roupa) || (it.cat === "calcado" && it.tam === m.calcado));
+    const toys = disp.filter((it) => it.cat === "brinquedo" && !mine.includes(it)).sort((a, b) => b.cond - a.cond);
+    return [...mine, ...toys].slice(0, 4);
+  };
+  const a = at[0];
+  return shell("bhome", `
+    <section class="welcome bwelcome reveal">
+      <div class="welcome__text">
+        <p class="kicker">Olá, ${esc(p.nome.split(" ")[0])}</p>
+        <h1>O que a sua família precisa hoje?</h1>
+        <form class="bsearch" id="bs" role="search"><span class="bsearch__ico">${ph("magnifying-glass", 22)}</span><input name="q" placeholder="Jaqueta, tênis, brinquedo..." autocomplete="off" aria-label="Buscar no catálogo"><button class="btn" type="submit">Buscar</button></form>
+        <div class="quick">${Object.entries(CATS).map(([k, c]) => `<a class="quick__i" href="#/beneficiario/catalogo" data-cat="${k}">${ph(c.icon, 22)}${c.label}<span>${disp.filter((i) => i.cat === k).length}</span></a>`).join("")}</div>
+      </div>
+      ${a ? `<aside class="pickup">
+        <p class="pickup__k">Para retirar</p>
+        <button class="pickup__item" data-id="${a.it.id}"><span class="pickup__pic">${photo({ ...a.it, id: "pk" + a.it.id })}</span><span><b>${esc(a.it.nome)}</b><small>${CATS[a.it.cat].label} · ${esc(a.it.tam)}</small></span></button>
+        <div class="pickup__code"><span>Código de retirada</span><strong>${a.code}</strong></div>
+        <ul class="pickup__info"><li>${ph("calendar-blank", 20)}<span>Até ${dateIn(left(a))} <em>· ${left(a) <= 1 ? "último dia" : `faltam ${left(a)} dias`}</em></span></li><li>${ph("map-pin", 20)}<span>${PICKUP.end}</span></li></ul>
+        <a class="link" href="#/beneficiario/pedidos">${at.length > 1 ? `Ver os ${at.length} pedidos` : "Ver pedido"}</a>
+      </aside>` : `<div class="given bgiven" aria-hidden="true"><div class="given__grid given__grid--${Math.min(disp.length, 6)}">${disp.slice().sort((a, b) => a.dias - b.dias).slice(0, 6).map((i, n) => `<span class="given__p given__p--${n}" style="--i:${n}">${photo({ ...i, id: "bg" + i.id })}</span>`).join("")}</div></div>`}
+    </section>
+    ${p.familia.map((m, k) => `
+    <section class="sect reveal" style="--i:${k + 1}">
+      <div class="sect__head"><div><h2>Para ${esc(m.nome)}</h2><p class="sect__sub">${m.idade} anos · roupa ${esc(m.roupa)} · calçado ${esc(m.calcado)}</p></div><a class="link" href="#/beneficiario/catalogo" data-fam>Ver tudo</a></div>
+      <div class="gallery gallery--4">${pick(m).map((it, i) => ocard(it, i, false)).join("") || `<p class="sect__empty">Nada no tamanho agora. Avisamos quando chegar.</p>`}</div>
+    </section>`).join("")}
+    <section class="sect reveal" style="--i:${p.familia.length + 1}">
+      <div class="sect__head"><h2>Chegaram esta semana</h2><a class="link" href="#/beneficiario/catalogo">Ver catálogo</a></div>
+      <div class="gallery gallery--4">${novos.map((it, i) => ocard(it, i)).join("")}</div>
+    </section>`);
+}
+
+function catList() {
+  const f = state.bFilter;
+  const l = disponiveis().filter((i) => (f.cat === "todas" || i.cat === f.cat) && (f.tm === "todos" || fits(i).length) && i.nome.toLowerCase().includes(f.q.toLowerCase()));
+  return l.sort((a, b) => (f.ord === "estado" ? b.cond - a.cond || a.dias - b.dias : a.dias - b.dias));
+}
+function ogridHtml(list) {
+  return list.length
+    ? `<div class="gallery">${list.map((it, i) => ocard(it, Math.min(i, 8))).join("")}</div>`
+    : `<div class="empty"><h3>Nada com esses filtros</h3><p>Tente outro tipo ou limpe a busca.</p><button class="btn btn--ghost" data-act="clear">Limpar filtros</button></div>`;
+}
+function catalogo() {
+  const f = state.bFilter, disp = disponiveis();
+  return shell("catalogo", `
+    <section class="head reveal"><div><p class="kicker">${plural(disp.length, "item disponível", "itens disponíveis")} agora</p><h1>Catálogo</h1></div></section>
+    <section class="filters filters--wide reveal" style="--i:1">
+      <div class="pills" role="group" aria-label="Filtrar por tipo">
+        ${[["todas", "Todos"], ...Object.entries(CATS).map(([k, c]) => [k, c.label])].map(([k, l]) => `<button class="pill" data-cat="${k}" aria-pressed="${f.cat === k}">${l}<span>${k === "todas" ? disp.length : disp.filter((i) => i.cat === k).length}</span></button>`).join("")}
+      </div>
+      <div class="filters__end">
+        <label class="searchbox">${ph("magnifying-glass", 20)}<input id="q" type="search" placeholder="Buscar pelo nome" value="${esc(f.q)}" autocomplete="off"></label>
+        ${dd("tm", [{ v: "todos", l: "Todos os tamanhos" }, { v: "familia", l: "Do tamanho da família" }], f.tm, "Filtrar por tamanho")}
+        ${dd("ord", [{ v: "novos", l: "Mais recentes" }, { v: "estado", l: "Melhor estado" }], f.ord, "Ordenar")}
+      </div>
+    </section>
+    <section id="grid">${ogridHtml(catList())}</section>`);
+}
+
+function steps(p) {
+  return `<ol class="steps">
+    <li class="is-done"><i>${ph("check", 14)}</i><b>Reservado</b><small>${dateIn(-p.ha)}</small></li>
+    <li class="is-now"><i></i><b>Retirar na ONG</b><small>até ${dateIn(left(p))}</small></li>
+    <li><i></i><b>Retirado</b><small>com o código</small></li>
+  </ol>`;
+}
+function pedidos() {
+  const at = ativos(), rt = retirados();
+  return shell("pedidos", `
+    <section class="head reveal"><div><p class="kicker">${at.length ? plural(at.length, "item para retirar", "itens para retirar") : "Nada para retirar agora"}</p><h1>Meus pedidos</h1></div></section>
+    ${at.length ? `<div class="orders">${at.map((p, n) => `
+      <article class="order reveal" style="--i:${n + 1}">
+        <button class="order__pic" data-id="${p.it.id}" aria-label="Ver ${esc(p.it.nome)}">${photo({ ...p.it, id: "od" + p.it.id })}</button>
+        <div class="order__main">
+          <p class="order__meta">${CATS[p.it.cat].label} · ${esc(p.it.tam)} · doado por ${esc(donorOf(p.it))}</p>
+          <h2>${esc(p.it.nome)}</h2>
+          ${steps(p)}
+        </div>
+        <div class="order__side">
+          <span class="order__label">Código de retirada</span>
+          <strong class="order__code">${p.code}</strong>
+          <p class="order__left ${left(p) <= 1 ? "is-late" : ""}">${left(p) <= 1 ? "Último dia para retirar" : `Faltam ${left(p)} dias`}</p>
+          <button class="link link--muted" data-cancel="${p.it.id}">Cancelar reserva</button>
+        </div>
+      </article>`).join("")}</div>
+      <section class="where reveal" style="--i:${at.length + 1}">
+        <span class="where__ico">${ph("map-pin", 26)}</span>
+        <div><h3>${PICKUP.lugar}</h3><p>${PICKUP.end}</p></div>
+        <div><h3>${PICKUP.horario}</h3><p>Leve um documento com foto e o código.</p></div>
+      </section>`
+    : `<div class="empty reveal" style="--i:1"><h3>Você não tem reservas abertas</h3><p>Quando reservar um item, o código de retirada aparece aqui.</p><a class="btn" href="#/beneficiario/catalogo">Ver catálogo</a></div>`}
+    ${rt.length ? `<section class="sect reveal" style="--i:${at.length + 2}">
+      <div class="sect__head"><h2>Já estão com vocês</h2><span class="sect__count">${plural(rt.length, "item", "itens")}</span></div>
+      <div class="gallery gallery--4">${rt.map((p, i) => `<article class="gcard hcard reveal" style="--i:${i}" data-id="${p.it.id}" tabindex="0" role="button" aria-label="Ver ${esc(p.it.nome)}">
+        <div class="gcard__media">${photo({ ...p.it, id: "h" + p.it.id })}</div>
+        <div class="gcard__body"><span class="hcard__when">Retirado em ${dateIn(-p.ha)}</span><h3 class="gcard__name">${esc(p.it.nome)}</h3><p class="gcard__meta">${CATS[p.it.cat].label} · ${esc(p.it.tam)}</p></div>
+      </article>`).join("")}</div>
+    </section>` : ""}`);
+}
+
+function dadosPanel(p, ed) {
+  const rows = [["email", "E-mail", "envelope-simple"], ["telefone", "Telefone", "phone"], ["bairro", "Bairro", "map-pin"], ["cidade", "Cidade", "map-pin"]];
+  return `<section class="panel reveal" style="--i:2">
+    <div class="panel__head"><div><h2>Seus dados</h2><p class="panel__sub">Só a ONG vê seu e-mail e telefone.</p></div>${ed ? "" : `<button class="btn btn--ghost btn--sm" data-act="edit-profile">${ph("pencil-simple", 18)}Editar</button>`}</div>
+    ${ed ? `<form id="pf" class="pform" novalidate><div class="grid2">
+      ${[["nome", "Nome completo"], ...rows].map(([k, l]) => `
+      <div class="field"><label class="field__label" for="p-${k}">${l}</label><input class="input" id="p-${k}" name="${k}" value="${esc(p[k])}" ${k === "email" ? 'type="email"' : ""} autocomplete="off"><span class="field__line"></span><span class="field__err">${k === "email" ? "Informe um e-mail válido." : "Preencha este campo."}</span></div>`).join("")}
+      </div><div class="compose__actions"><button class="btn" type="submit">Salvar alterações</button><button type="button" class="link" data-act="cancel-profile">Cancelar</button></div></form>`
+    : `<dl class="info">${rows.map(([k, l, ic]) => `<div class="info__row"><span class="info__ico">${ph(ic, 22)}</span><dt>${l}</dt><dd>${esc(p[k])}</dd></div>`).join("")}</dl>`}
+  </section>`;
+}
+const sw = (k, t, d, on) => `<label class="pref"><span><b>${t}</b><small>${d}</small></span><span class="switch"><input type="checkbox" data-pref="${k}" ${on ? "checked" : ""}><i></i></span></label>`;
+function bperfil() {
+  const p = state.bProfile, pr = state.bPrefs;
+  return shell("perfil", `
+    <section class="cover reveal">
+      <svg class="threads" viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round"><path d="M-20 150 C 120 60, 240 220, 400 120 S 700 40, 820 120"/><path d="M-20 190 C 140 110, 260 250, 420 160 S 720 80, 820 160"/><path d="M-20 100 C 100 20, 260 170, 420 80 S 700 0, 820 70"/></svg>
+    </section>
+    <section class="who reveal" style="--i:1">
+      <label class="who__avatar" title="Trocar foto do perfil">
+        ${p.foto ? `<img src="${esc(p.foto)}" alt="">` : `<span>${initials(p.nome)}</span>`}<input type="file" id="pfoto" accept="image/*" hidden><span class="who__cam">${ph("camera", 24)}</span>
+      </label>
+      <div class="who__text"><h1>${esc(p.nome)}</h1><p>${ph("map-pin", 18)}${esc(p.bairro)}, ${esc(p.cidade)} <span class="dot"></span> ${ph("shield-check", 18)}Cadastro aprovado pela ${esc(ong().nome)} em ${p.desde}</p></div>
+      <ul class="who__stats"><li><b>${retirados().length}</b>itens recebidos</li><li><b>${ativos().length}</b>para retirar</li></ul>
+    </section>
+    <div class="pgrid">
+      <div class="pcol">
+      ${dadosPanel(p, state.editProfile)}
+      <section class="panel reveal" style="--i:4">
+        <div class="panel__head"><div><h2>Notificações</h2><p class="panel__sub">Escolha o que chega até você.</p></div></div>
+        ${sw("tamanho", "Chegou algo do tamanho", "Aviso quando entrar um item que serve na família", pr.tamanho)}${sw("prazo", "Lembrete de retirada", "Um dia antes do prazo acabar", pr.prazo)}
+      </section>
+      </div>
+      <div class="pcol">
+      <section class="panel reveal" style="--i:3">
+        <div class="panel__head"><div><h2>Sua família</h2><p class="panel__sub">Os tamanhos separam o que serve em vocês.</p></div><button class="btn btn--ghost btn--sm" data-act="fam-add">${ph("plus", 18)}Adicionar</button></div>
+        <ul class="fam">${p.familia.map((m, i) => `<li class="fam__row"><span class="fam__av">${initials(m.nome)}</span><span class="fam__txt"><b>${esc(m.nome)}</b><small>${m.idade} anos · roupa ${esc(m.roupa)} · calçado ${esc(m.calcado)}</small></span>
+          <button class="icon-btn" data-fam-edit="${i}" aria-label="Editar ${esc(m.nome)}">${ph("pencil-simple", 20)}</button><button class="icon-btn" data-fam-del="${i}" aria-label="Remover ${esc(m.nome)}">${ph("trash", 20)}</button></li>`).join("") || `<li class="fam__empty">Adicione quem mora com você para ver o que serve em cada um.</li>`}</ul>
+      </section>
+      <section class="panel reveal" style="--i:5">
+        <div class="panel__head"><div><h2>Onde retirar</h2><p class="panel__sub">Os itens ficam na sede de ${esc(ong().nome)}.</p></div></div>
+        <dl class="info"><div class="info__row"><span class="info__ico">${ph("map-pin", 22)}</span><dt>Endereço</dt><dd>${PICKUP.end}</dd></div><div class="info__row"><span class="info__ico">${ph("clock", 22)}</span><dt>Horário</dt><dd>${PICKUP.horario}</dd></div><div class="info__row"><span class="info__ico">${ph("calendar-blank", 22)}</span><dt>Prazo</dt><dd>${PICKUP.prazo} dias depois da reserva</dd></div></dl>
+      </section>
+      </div>
+    </div>`);
+}
+
+function famForm(m, i) {
+  const isNew = i == null;
+  m = m || { nome: "", idade: "", roupa: "M", calcado: "32" };
+  modal(`<form class="confirm famform" novalidate>
+    <button type="button" class="x" data-close aria-label="Fechar">${ph("x", 22)}</button>
+    <h2>${isNew ? "Adicionar pessoa" : "Editar " + esc(m.nome)}</h2>
+    <div class="form2"><div class="field"><label class="field__label" for="fn">Nome</label><input class="input" id="fn" name="nome" value="${esc(m.nome)}" maxlength="30" autocomplete="off"><span class="field__line"></span><span class="field__err">Informe o nome.</span></div>
+      <div class="field"><label class="field__label" for="fi">Idade</label><input class="input" id="fi" name="idade" type="number" min="0" max="110" value="${esc(m.idade)}"><span class="field__line"></span><span class="field__err">Informe a idade.</span></div></div>
+    <div class="form2 form2--eq"><div class="field"><span class="field__label">Roupa</span>${dd("roupa", CATS.roupa.sizes.map((s) => ({ v: s, l: s })), m.roupa, "Tamanho de roupa")}</div>
+      <div class="field"><span class="field__label">Calçado</span>${dd("calcado", SHOE_SIZES.map((s) => ({ v: s, l: s })), m.calcado, "Tamanho de calçado")}</div></div>
+    <div class="detail__actions"><button type="button" class="btn btn--ghost" data-close>Cancelar</button><button class="btn" type="submit">${isNew ? "Adicionar" : "Salvar"}</button></div>
+  </form>`, (el, close) => {
+    const f = $("form", el); bindDD(el);
+    f.addEventListener("input", (e) => e.target.closest(".field")?.classList.remove("is-invalid"));
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = f.nome.value.trim(), idade = f.idade.value.trim();
+      f.nome.closest(".field").classList.toggle("is-invalid", !nome);
+      f.idade.closest(".field").classList.toggle("is-invalid", !idade);
+      if (!nome || !idade) return;
+      const v = { nome, idade: +idade, roupa: f.roupa.value, calcado: f.calcado.value };
+      if (isNew) state.bProfile.familia.push(v); else state.bProfile.familia[i] = v;
+      close(); toast(isNew ? `${nome} foi adicionado à família.` : "Alterações salvas."); render();
+    });
+  });
+}
+
+/* Detalhe do item no catálogo, com reserva em três passos */
+function openOffer(id) {
+  const it = findItem(id); if (!it) return;
+  const c = CATS[it.cat], f = fits(it);
+  const mine = state.pedidos.find((p) => String(p.id) === String(it.id));
+  const action = () => it.status === "Disponível"
+    ? `<button class="btn btn--lg" data-act="reserve">Reservar este item</button>`
+    : mine?.ativo ? `<p class="detail__note">${ph("check-circle", 20)}Reservado por você. Código ${mine.code}.</p>`
+    : mine ? `<p class="detail__note">${ph("check-circle", 20)}Este item já está com vocês.</p>`
+    : `<p class="detail__note">Outra pessoa reservou este item.</p>`;
+  const flow = (n) => `<ol class="flow">${["Item", "Retirada", "Código"].map((t, i) => `<li class="${i < n ? "is-done" : i === n ? "is-now" : ""}">${t}</li>`).join("")}</ol>`;
+  const info = () => `${flow(0)}
+    ${f.length ? `<span class="ocard__fit">Serve para ${esc(andList(f))}</span>` : ""}
+    <h2>${esc(it.nome)}</h2>
+    <dl class="facts">
+      <div><dt>Tipo</dt><dd>${c.label}</dd></div><div><dt>Tamanho</dt><dd>${esc(it.tam)}</dd></div>
+      <div><dt>Condição</dt><dd>${stars(it.cond)} <small>${CONDICOES[it.cond - 1]}</small></dd></div><div><dt>Doado por</dt><dd>${esc(donorOf(it))}</dd></div>${it.marca ? `<div><dt>Marca</dt><dd>${esc(it.marca)}</dd></div>` : ""}${it.corTxt ? `<div><dt>Cor</dt><dd>${esc(it.corTxt)}</dd></div>` : ""}
+    </dl>
+    ${it.desc ? `<p class="detail__desc">${esc(it.desc)}</p>` : ""}
+    <div class="detail__actions">${action()}</div>`;
+  const how = () => `${flow(1)}
+    <p class="kicker">Antes de confirmar</p>
+    <h2>Você retira na ONG</h2>
+    <ul class="howto">
+      <li>${ph("map-pin", 24)}<span><b>${PICKUP.lugar}</b>${PICKUP.end}</span></li>
+      <li>${ph("clock", 24)}<span><b>${PICKUP.horario}</b>Leve um documento com foto.</span></li>
+      <li>${ph("calendar-blank", 24)}<span><b>Até ${dateIn(PICKUP.prazo)}</b>Depois disso, o item volta para o catálogo.</span></li>
+    </ul>
+    <div class="detail__actions"><button class="btn btn--ghost" data-act="back">Voltar</button><button class="btn btn--lg" data-act="confirm">Confirmar reserva</button></div>`;
+  const done = (code) => `${flow(2)}
+    <div class="done"><span class="done__check">${ph("check", 32)}</span><h2>Reservado</h2><p>Mostre este código na retirada.</p>
+      <strong class="order__code order__code--lg">${code}</strong>
+      <p class="done__when">${ph("calendar-blank", 18)}Retire até ${dateIn(PICKUP.prazo)}</p></div>
+    <div class="detail__actions"><button class="btn btn--ghost" data-close>Continuar olhando</button><a class="btn" href="#/beneficiario/pedidos" data-close>Ver meus pedidos</a></div>`;
+  modal(`<div class="detail"><div class="detail__media">${photo(it)}</div><div class="detail__body" id="ob">${info()}</div></div>`, (el) => {
+    const body = $("#ob", el);
+    const swap = (html, bind) => {
+      body.classList.add("is-swapping");
+      setTimeout(() => { body.innerHTML = html; body.classList.remove("is-swapping"); bind?.(); body.setAttribute("tabindex", "-1"); body.focus({ preventScroll: true }); }, reduce ? 0 : 180);
+    };
+    const bindInfo = () => $('[data-act="reserve"]', body)?.addEventListener("click", () => swap(how(), bindHow));
+    const bindHow = () => {
+      $('[data-act="back"]', body).addEventListener("click", () => swap(info(), bindInfo));
+      $('[data-act="confirm"]', body).addEventListener("click", () => {
+        if (it.status !== "Disponível") { toast("Este item acabou de ser reservado por outra pessoa."); return; }
+        const code = "BNV-" + String(1000 + Math.floor(Math.random() * 9000));
+        it.status = "Reservado";
+        state.pedidos.unshift({ id: it.id, code, ha: 0, ativo: true });
+        swap(done(code));
+        render();
+      });
+    };
+    bindInfo();
+  }, { full: true });
+}
+function confirmCancel(it) {
+  modal(`<div class="confirm"><h2>Cancelar a reserva de “${esc(it.nome)}”?</h2><p>O item volta para o catálogo e outra família pode reservá-lo.</p>
+    <div class="detail__actions"><button class="btn btn--ghost" data-close>Manter reserva</button><button class="btn btn--danger" data-act="ok">Cancelar reserva</button></div></div>`, (el, close) => {
+    $('[data-act="ok"]', el).addEventListener("click", () => {
+      it.status = "Disponível";
+      state.pedidos = state.pedidos.filter((p) => String(p.id) !== String(it.id));
+      close(); toast("Reserva cancelada."); render();
+    });
+  });
+}
+
 /* ---------- Roteamento ---------- */
-const routes = { "/": entry, "/doador": home, "/doador/doacoes": doacoes, "/doador/impacto": impacto, "/doador/perfil": perfil, "/doador/doar": doar };
+const routes = { "/": entry, "/doador": home, "/doador/doacoes": doacoes, "/doador/impacto": impacto, "/doador/perfil": perfil, "/doador/doar": doar,
+  "/beneficiario": bhome, "/beneficiario/catalogo": catalogo, "/beneficiario/pedidos": pedidos, "/beneficiario/perfil": bperfil };
 function paint() {
   const path = location.hash.replace(/^#/, "").split("?")[0] || "/";
   let view = routes[path];
-  if (!view || (path !== "/" && !state.session)) { if (path !== "/") { location.hash = "#/"; return; } view = entry; }
+  if (!view || (path !== "/" && (!state.session || !path.startsWith("/" + state.session)))) { if (path !== "/") { location.hash = "#/"; return; } view = entry; }
   root.innerHTML = view();
   document.body.classList.toggle("in-app", view !== entry);
   window.scrollTo(0, 0);
@@ -567,6 +939,7 @@ function slideTabIndicator() {
   const cur = items.findIndex((a) => a.hasAttribute("aria-current"));
   const x = (i) => items[i].offsetLeft + items[i].offsetWidth / 2;
   if (cur < 0) { ind.style.opacity = "0"; return; }
+  ind.style.opacity = "";
   const from = lastTab ?? cur;
   ind.style.transition = "none";
   ind.style.transform = `translateX(${x(from)}px)`;
@@ -590,25 +963,30 @@ function after(view) {
 
   if (view === entry) {
     $$(".acct").forEach((b) => b.addEventListener("click", () => {
-      if (b.dataset.acct !== "doador") { toast("Esta área ainda está sendo montada."); return; }
+      if (b.dataset.acct === "ong") { toast("Esta área ainda está sendo montada."); return; }
       b.setAttribute("aria-busy", "true");
       $(".acct__enter", b).textContent = "Entrando...";
-      setTimeout(() => { state.session = "doador"; location.hash = "#/doador"; }, 650);
+      setTimeout(() => { state.session = b.dataset.acct; state.editProfile = false; location.hash = "#/" + b.dataset.acct; }, 650);
     }));
     return;
   }
 
-  const btn = $(".me__btn"), menu = $(".menu");
-  const close = () => { menu.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); };
-  btn.addEventListener("click", (e) => { e.stopPropagation(); const o = menu.classList.toggle("is-open"); btn.setAttribute("aria-expanded", o); });
-  document.addEventListener("click", close, { once: true });
+  const pairs = [[".me__btn", ".me .menu"], [".ongsw__btn", ".ongsw .menu"]];
+  const closeAll = () => pairs.forEach(([b, m]) => { $(m)?.classList.remove("is-open"); $(b)?.setAttribute("aria-expanded", "false"); });
+  pairs.forEach(([b, m]) => {
+    const btn = $(b), menu = $(m); if (!btn) return;
+    btn.addEventListener("click", (e) => { e.stopPropagation(); if (b === ".ongsw__btn") { closeAll(); openOngSheet(); return; } const was = menu.classList.contains("is-open"); closeAll(); if (!was) { menu.classList.add("is-open"); btn.setAttribute("aria-expanded", "true"); } });
+  });
+  document.addEventListener("click", closeAll, { once: true });
+  $$("[data-ong]").forEach((b) => b.addEventListener("click", () => { closeAll(); pickOng(b.dataset.ong); }));
   $('[data-act="switch"]').addEventListener("click", () => { state.session = null; location.hash = "#/"; });
 
   const wireCards = (scope) => {
-    $$(".gcard, .tl, .bub", scope).forEach((c) => {
+    $$(".gcard, .tl, .bub, .pickup__item, .order__pic", scope).forEach((c) => {
       if (c.classList.contains("is-static")) return;
-      c.addEventListener("click", () => openItem(c.dataset.id));
-      c.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), openItem(c.dataset.id)));
+      const open = () => (state.session === "beneficiario" ? openOffer : openItem)(c.dataset.id);
+      c.addEventListener("click", open);
+      c.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), open()));
     });
   };
   wireCards(document); bindDD(document);
@@ -616,7 +994,7 @@ function after(view) {
   if (view === doacoes) {
     const f = state.filter;
     const redo = () => {
-      $("#grid").innerHTML = gridHtml(state.items.filter((i) => (f.cat === "todas" || i.cat === f.cat) && (f.status === "todos" || i.status === f.status) && i.nome.toLowerCase().includes(f.q.toLowerCase())));
+      $("#grid").innerHTML = gridHtml(mine().filter((i) => (f.cat === "todas" || i.cat === f.cat) && (f.status === "todos" || i.status === f.status) && i.nome.toLowerCase().includes(f.q.toLowerCase())));
       wireCards($("#grid"));
       $('[data-act="clear"]')?.addEventListener("click", () => { Object.assign(f, { cat: "todas", status: "todos", q: "" }); render(); });
     };
@@ -637,7 +1015,7 @@ function after(view) {
     }));
   }
 
-  if (view === perfil) {
+  if (view === perfil || view === bperfil) {
     $('[data-act="edit-profile"]')?.addEventListener("click", () => { state.editProfile = true; render(); });
     $('[data-act="cancel-profile"]')?.addEventListener("click", () => { state.editProfile = false; render(); });
     const f = $("#pf");
@@ -654,12 +1032,46 @@ function after(view) {
           if (bad) ok = false; else vals[k] = v;
         });
         if (!ok) return;
-        Object.assign(state.profile, vals); state.editProfile = false;
+        Object.assign(me(), vals); state.editProfile = false;
         toast("Perfil atualizado."); render();
       });
     }
-    $("#pfoto").addEventListener("change", (e) => { const file = e.target.files[0]; if (!file) return; state.profile.foto = URL.createObjectURL(file); toast("Foto do perfil atualizada."); render(); });
-    $$("[data-pref]").forEach((c) => c.addEventListener("change", () => { state.prefs[c.dataset.pref] = c.checked; toast("Preferência salva."); }));
+    $("#pfoto").addEventListener("change", (e) => { const file = e.target.files[0]; if (!file) return; me().foto = URL.createObjectURL(file); toast("Foto do perfil atualizada."); render(); });
+    $$("[data-pref]").forEach((c) => c.addEventListener("change", () => { (state.session === "beneficiario" ? state.bPrefs : state.prefs)[c.dataset.pref] = c.checked; toast("Preferência salva."); }));
+  }
+
+  if (view === bhome) {
+    $("#bs").addEventListener("submit", (e) => { e.preventDefault(); state.bFilter = { cat: "todas", tm: "todos", ord: "novos", q: e.target.q.value.trim() }; location.hash = "#/beneficiario/catalogo"; });
+    $$(".quick__i").forEach((a) => a.addEventListener("click", () => { state.bFilter = { cat: a.dataset.cat, tm: "todos", ord: "novos", q: "" }; }));
+    $$("[data-fam]").forEach((a) => a.addEventListener("click", () => { state.bFilter = { cat: "todas", tm: "familia", ord: "novos", q: "" }; }));
+  }
+
+  if (view === catalogo) {
+    const f = state.bFilter;
+    const redo = () => {
+      $("#grid").innerHTML = ogridHtml(catList());
+      wireCards($("#grid"));
+      $('[data-act="clear"]')?.addEventListener("click", () => { state.bFilter = { cat: "todas", tm: "todos", ord: "novos", q: "" }; render(); });
+    };
+    redo();
+    $$(".pill").forEach((p) => p.addEventListener("click", () => { f.cat = p.dataset.cat; $$(".pill").forEach((x) => x.setAttribute("aria-pressed", String(x === p))); redo(); }));
+    $("#q").addEventListener("input", (e) => { f.q = e.target.value; redo(); });
+    $('input[name="tm"]').addEventListener("change", (e) => { f.tm = e.target.value; redo(); });
+    $('input[name="ord"]').addEventListener("change", (e) => { f.ord = e.target.value; redo(); });
+  }
+
+  if (view === pedidos) {
+    $$("[data-cancel]").forEach((b) => b.addEventListener("click", () => confirmCancel(findItem(b.dataset.cancel))));
+  }
+
+  if (view === bperfil) {
+    $('[data-act="fam-add"]').addEventListener("click", () => famForm(null));
+    $$("[data-fam-edit]").forEach((b) => b.addEventListener("click", () => famForm({ ...state.bProfile.familia[+b.dataset.famEdit] }, +b.dataset.famEdit)));
+    $$("[data-fam-del]").forEach((b) => b.addEventListener("click", () => {
+      const i = +b.dataset.famDel, m = state.bProfile.familia[i];
+      b.closest(".fam__row").classList.add("is-leaving");
+      setTimeout(() => { state.bProfile.familia.splice(i, 1); toast(m.nome + " saiu da lista da família."); render(); }, reduce ? 0 : 260);
+    }));
   }
 
   if (view === doar) {
@@ -686,7 +1098,7 @@ function after(view) {
       const nome = f.nome.value.trim();
       if (!nome) { f.nome.closest(".field").classList.add("is-invalid"); f.nome.focus(); return; }
       const cat = f.cat.value;
-      state.items.unshift({ id: nextId++, nome, cat, tam: f.tam.value, marca: f.marca.value.trim(), corTxt: f.corTxt.value.trim(), cond: +f.cond.value, status: "Disponível", dias: 0, cor: CATS[cat].color, desc: $("#desc").value.trim(), foto });
+      state.items.unshift({ id: nextId++, ong: ong().id, nome, cat, tam: f.tam.value, marca: f.marca.value.trim(), corTxt: f.corTxt.value.trim(), cond: +f.cond.value, status: "Disponível", dias: 0, cor: CATS[cat].color, desc: $("#desc").value.trim(), foto });
       state.filter = { cat: "todas", status: "todos", q: "" };
       toast("Doação registrada. Obrigado, " + state.profile.nome.split(" ")[0] + "!");
       location.hash = "#/doador/doacoes";

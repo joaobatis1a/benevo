@@ -18,3 +18,15 @@ Fotos do Wikimedia Commons, usadas no protótipo sob as licenças indicadas.
 - `camiseta-estampada.jpg`: Wiki Loves Bangla T-Shirt White.jpg, por Moheen Reeyad, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wiki_Loves_Bangla_T-Shirt_White.jpg
 - `tenis-lilas.jpg`: OutDoor 2018, Friedrichshafen (1X7A0382-HDR).jpg, por Matti Blume, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:OutDoor_2018,_Friedrichshafen_(1X7A0382-HDR).jpg
 - `kit-escolar.jpg`: Back to school snacks water bottle notebook backpack (20503811429).jpg, por Personal Creations, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Back_to_school_snacks_water_bottle_notebook_backpack_(20503811429).jpg
+
+- `carrinho-pedal.jpg`: Yellow toy car.jpg, por Jebulon, CC0. https://commons.wikimedia.org/wiki/File:Yellow_toy_car.jpg
+- `carrinho-azul.jpg`: Toy car (AM 1996.165.108-7).jpg, por Fun Ho! Toy Company, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Toy_car_(AM_1996.165.108-7).jpg
+- `urso-cachecol.jpg`: Steiff Teddy Bear.jpg, por Unknown authorUnknown author, Public domain. https://commons.wikimedia.org/wiki/File:Steiff_Teddy_Bear.jpg
+- `sueter-listrado.jpg`: Sweater knitted on V-bed flat machine.jpg, por Elkágyé, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sweater_knitted_on_V-bed_flat_machine.jpg
+- `sapatinho-trico.jpg`: Dog sweater 2.jpg, por Sciencia58, CC0. https://commons.wikimedia.org/wiki/File:Dog_sweater_2.jpg
+- `sandalia-rosa.jpg`: Lost and abandoned child's sandal in Sandvik, Lysekil 1.jpg, por W.carter, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Lost_and_abandoned_child%27s_sandal_in_Sandvik,_Lysekil_1.jpg
+- `vestido-branco.jpg`: Child's dress cake.jpg, por Gandydancer, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Child%27s_dress_cake.jpg
+- `vestido-rosa.jpg`: Child's Dress LACMA AC1997.191.20.jpg, por autor desconhecido, Public domain. https://commons.wikimedia.org/wiki/File:Child%27s_Dress_LACMA_AC1997.191.20.jpg
+- `castelo-madeira.jpg`: Wooden toy castle.jpg, por Lars A, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wooden_toy_castle.jpg
+- `blocos-montar.jpg`: Two sets of wooden unit blocks.jpeg, por User:Ragesoss, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Two_sets_of_wooden_unit_blocks.jpeg
+- `quebra-cabeca-jumbo.jpg`: Cut-up Jumbo jigsaw puzzle box lid.jpg, por Peter G. Thomson, Public domain. https://commons.wikimedia.org/wiki/File:Cut-up_Jumbo_jigsaw_puzzle_box_lid.jpg
