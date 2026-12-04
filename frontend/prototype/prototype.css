@@ -1045,3 +1045,9 @@ html, body { overflow-x: hidden; }
   }
   .tabbar__i:active .tabbar__ico .ph { transform: scale(.92); }
 }
+/* Doar: destaque leve */
+@media (max-width: 760px) {
+  .tabbar__i--main { color: var(--navy); }
+  .tabbar__i--main .tabbar__ico, .tabbar__i--main[aria-current="page"] .tabbar__ico { width: 40px; height: 28px; border-radius: 99px; background: rgba(243,183,58,.28); color: var(--navy); transition: background-color 320ms var(--ease); }
+  .tabbar__i--main:hover .tabbar__ico, .tabbar__i--main[aria-current="page"] .tabbar__ico { background: rgba(243,183,58,.5); }
+}

@@ -1,5 +1,5 @@
 // Benevo · protótipo: entrada por conta + área do doador. Tudo em memória.
-import { ph } from "./icons.js?v=26";
+import { ph } from "./icons.js?v=27";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const $ = (s, r = document) => r.querySelector(s);
