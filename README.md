@@ -22,7 +22,7 @@ O Benevo organiza a doação de roupas, calçados e brinquedos para ONGs. Quem d
 
 ## Captura de tela
 
-![Painel do doador](docs/img/preview.png)
+![Tela de entrada do Benevo no computador e no celular: "Quem você quer ser hoje?" com as contas de doador, beneficiário e ONG](docs/img/preview.png)
 
 ## Sobre
 
