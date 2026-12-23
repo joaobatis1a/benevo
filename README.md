@@ -22,7 +22,7 @@ O Benevo organiza a doação de roupas, calçados e brinquedos para ONGs. Quem d
 
 ## Captura de tela
 
-![Tela de entrada do Benevo no computador e no celular: "Quem você quer ser hoje?" com as contas de doador, beneficiário e ONG](docs/img/preview.png)
+![Tela de entrada do Benevo no computador e no celular: peças penduradas num varal, as palavras "serve" e "sobra" e as contas de doador, ONG e beneficiário](docs/img/preview.png)
 
 ## Sobre
 
@@ -31,7 +31,7 @@ O site é a interface completa do sistema, rodando só no navegador, com dados d
 - 3 áreas: doador, beneficiário e equipe da ONG
 - 19 telas, com rotas por hash (`#/doador/doar`, `#/ong/estoque`)
 - 7 ONGs de exemplo no mapa da Região Metropolitana do Recife
-- 27 fotos reais de itens no catálogo, com créditos em [`frontend/img/CREDITOS.md`](frontend/img/CREDITOS.md)
+- 35 peças com foto real, recortadas do fundo, com créditos em [`frontend/img/CREDITOS.md`](frontend/img/CREDITOS.md)
 - Layout responsivo, com barra de abas no celular e menu lateral na ONG
 
 ## Áreas do site
@@ -39,14 +39,16 @@ O site é a interface completa do sistema, rodando só no navegador, com dados d
 | Área | O que a pessoa faz |
 |---|---|
 | Doador | Vê o resumo e o impacto das doações, registra um novo item e acompanha o que já doou |
-| Beneficiário | Busca no catálogo, reserva itens e acompanha os pedidos com o código de retirada |
+| Beneficiário | Guarda o tamanho de cada pessoa da casa, busca no catálogo o que serve, reserva e acompanha os pedidos com o código de retirada |
 | ONG | Cadastra pessoas, controla o estoque, confirma retiradas e consulta relatórios |
 | ONGs no mapa | Doador e beneficiário encontram a ONG mais próxima e veem o endereço e o horário |
 
 ## Decisões de design
 
-- Azul `#1f365c`, areia `#d9b38c` e amarelo de destaque, a mesma identidade do logo
-- Logo em Shrikhand, títulos em Gabarito e textos em Instrument Sans
+- Um varal liga as telas: as peças ficam presas nele e balançam com o mouse, o toque e a rolagem
+- Uma cor para cada área: amarelo `#f5b93c` para quem doa, azul `#1f365c` para a família e branco para a ONG, com azul-claro `#9cc8f0` de apoio
+- Shrikhand no logo e nas palavras grandes, Gabarito nos títulos e Instrument Sans nos textos
+- As animações param para quem pede menos movimento no sistema
 - Ícones Phosphor, copiados só os usados, sem dependência extra
 - Mapa em 2D com MapLibre, limitado à Região Metropolitana para não consumir dados à toa
 - Sem framework e sem etapa de build: arquivos servidos como estão
@@ -140,9 +142,21 @@ benevo/
 ├── LICENSE             licença MIT
 ├── frontend/           site completo, sem build
 │   ├── index.html      página única
-│   ├── app.js          telas, rotas, mapa e dados de exemplo
+│   ├── app.js          rotas e navegação entre as telas
+│   ├── entrada.js      tela de entrada, com a escolha da conta
+│   ├── doador.js       telas de quem doa
+│   ├── familia.js      telas da família beneficiária
+│   ├── painel.js       painel da ONG
+│   ├── ongs.js         mapa e lista de ONGs
+│   ├── perfil.js       o que as telas de perfil têm em comum
+│   ├── mapa.js         camada do MapLibre: cores, pinos e corda
+│   ├── graficos.js     gráficos do painel
+│   ├── movimento.js    animações
+│   ├── comum.js        componentes usados em todas as telas
+│   ├── dados.js        dados de exemplo e estado
+│   ├── pecas.js        medidas de cada peça recortada
 │   ├── icons.js        ícones Phosphor usados
-│   ├── styles.css      estilos
+│   ├── estilos.css     estilos
 │   ├── img/            fotos dos itens e créditos
 │   └── assets/         logo e favicon
 └── vercel.json         pasta de saída da Vercel
