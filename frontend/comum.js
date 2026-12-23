@@ -1,8 +1,8 @@
 // Peças, cartões, campos e janelas usados em todas as áreas da Benevo.
-import { ph } from "./icons.js?v=87";
-import { state, CATS, CONDICOES, ONGS } from "./dados.js?v=87";
-import { PECAS } from "./pecas.js?v=87";
-import { calmo, transicao } from "./movimento.js?v=87";
+import { ph } from "./icons.js?v=88";
+import { state, CATS, CONDICOES, ONGS } from "./dados.js?v=88";
+import { PECAS } from "./pecas.js?v=88";
+import { calmo, transicao } from "./movimento.js?v=88";
 
 export { ph, state, CATS, CONDICOES, ONGS };
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -51,47 +51,30 @@ let proximo = 400;
 export const novoId = () => proximo++;
 
 /* ---------- Peça ----------
-   Pendurada na corda pelos prendedores ou de pé no chão, conforme a ficha dela em pecas.js. */
-const PONTO = 'fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round"';
-const SEM = {
-  roupa: { w: 300, h: 310, m: "veste", t: "y s c", e: 0.94, p: [[0.27, 0.085], [0.73, 0.085]], a: 0, v: "0 0 300 310", d: `
-    <path d="M100 22C112 8 188 8 200 22C188 58 112 58 100 22Z" fill="#234579"/>
-    <path d="M100 22C112 54 188 54 200 22C222 27 241 35 255 46C274 67 289 98 297 124C285 138 263 148 246 150C240 139 235 128 231 117C230 172 232 240 236 293C200 305 100 305 64 293C68 240 70 172 69 117C65 128 60 139 54 150C37 148 15 138 3 124C11 98 26 67 45 46C59 35 78 27 100 22Z" fill="#416bb0"/>
-    <path d="M231 117C213 152 210 226 222 296L236 293C232 240 230 172 231 117ZM69 117C90 131 104 152 110 184C93 160 79 147 69 143ZM126 128C137 176 131 240 116 301C140 302 148 246 144 196C142 166 136 144 126 128Z" fill="#31578f" opacity=".62"/>
-    <path d="M97 23C108 61 192 61 203 23" fill="none" stroke="#6c93d3" stroke-width="10"/>
-    <path d="M9 115C24 129 41 137 58 140M291 115C276 129 259 137 242 140M66 281C104 293 196 293 234 281" ${PONTO}/>
-    <path d="M67 246L89 249L88 268L66 265Z" fill="#fff"/>` },
-  calcado: { w: 330, h: 168, m: "pula", t: "s y m", e: 0.5, v: "4 18 324 164", d: `
-    <path d="M126 58C137 40 150 28 166 22C176 34 186 48 196 62L158 82Z" fill="#6c93d3"/>
-    <path d="M33 40C45 30 63 28 79 32C84 56 106 68 130 60C139 54 147 50 155 49C176 76 204 92 236 101C276 109 308 117 316 152H18C16 112 21 74 33 40Z" fill="#416bb0"/>
-    <path d="M25 78C43 80 56 90 60 106L57 152H18C16 124 19 100 25 78Z" fill="#31578f"/>
-    <path d="M262 106C295 112 313 124 316 152H243C241 130 248 114 262 106Z" fill="#fff"/>
-    <path d="M94 152C112 120 144 104 182 108L197 122C164 119 138 129 123 152Z" fill="#f5b93c"/>
-    <path d="M147 70L176 55M163 85L193 69M181 98L211 82M202 108L229 94" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-    <path d="M12 149H320C325 149 327 154 326 160C324 174 314 180 301 180H31C16 180 7 172 8 158C8 152 9 149 12 149Z" fill="#fff"/><path d="M10 163H325" stroke="#bccde4" stroke-width="3"/>` },
-  brinquedo: { w: 220, h: 220, m: "rola", t: "m s y", e: 0.58, v: "0 0 220 220", d: `
-    <g transform="rotate(24 110 110)"><circle cx="110" cy="110" r="106" fill="#416bb0"/>
-      <path d="M110 4A74 106 0 0 0 110 216A30 106 0 0 1 110 4Z" fill="#fff"/><path d="M110 4A30 106 0 0 0 110 216A24 106 0 0 0 110 4Z" fill="#f5b93c"/><path d="M110 4A72 106 0 0 1 110 216A106 106 0 0 0 110 4Z" fill="#fff"/><circle cx="110" cy="14" r="11" fill="#234579"/></g>
-    <path d="M196.8 49.2A106 106 0 0 1 49.2 196.8A150 150 0 0 0 196.8 49.2Z" fill="#1f365c" opacity=".2"/>` },
-  outro: { w: 224, h: 290, m: "salta", t: "c y s", e: 0.86, p: [[0.5, 0.02]], a: 0, v: "3 5 224 290", d: `
-    <path d="M90 34C88 2 142 2 140 34" fill="none" stroke="#234579" stroke-width="11"/>
-    <path d="M38 186C14 188 6 204 6 226C6 250 14 264 34 266ZM192 186C216 188 224 204 224 226C224 250 216 264 196 266Z" fill="#31578f"/>
-    <path d="M36 112C36 54 66 26 115 26C164 26 194 54 194 112L200 264C200 284 188 294 170 294H60C42 294 30 284 30 264Z" fill="#416bb0"/>
-    <path d="M164 39.6C183.2 53.2 194 77.2 194 112L200 264C200 284 188 294 170 294H150C176 220 180 120 164 39.6Z" fill="#31578f" opacity=".5"/>
-    <path d="M52 132C52 78 76 48 115 48C154 48 178 78 178 132" ${PONTO}/>
-    <path d="M60 172H170C180 172 185 178 185 187V256C185 270 176 277 165 277H65C54 277 45 270 45 256V187C45 178 50 172 60 172Z" fill="#6c93d3"/>
-    <path d="M56 194H174" ${PONTO}/><rect x="152" y="188" width="15" height="27" rx="5" fill="#f5b93c"/><rect x="92" y="92" width="46" height="27" rx="7" fill="#fff"/>` },
+   Pendurada na corda, que passa por trás dela, ou de pé no chão, conforme a ficha dela em pecas.js. */
+/* Sem foto ainda: o nome que a pessoa escreveu diz qual peça serve de exemplo; se não disser, a da categoria. */
+const EXEMPLOS = [
+  [/jaqueta/, "jaqueta-jeans"], [/cardig|sueter|blusa de la/, "cardiga-vermelho"], [/casaco|moletom|agasalho|trico/, "casaco-trancado"], [/luva/, "luvas-la"],
+  [/vestido|saia/, "vestido-amarelo"], [/calca|bermuda|short/, "calca-jeans"], [/polo/, "camisa-polo"], [/estampa/, "camiseta-estampada"],
+  [/galocha/, "galocha-amarela"], [/bota/, "botas-borracha"], [/sandalia/, "sandalia-rosa"], [/chinelo/, "chinelo"], [/sapatinho/, "botinha-coral"],
+  [/carrinho|carro/, "carrinho-azul"], [/caminhao/, "caminhao"], [/triciclo|bicicleta/, "triciclo"], [/cavalo|cavalinho/, "cavalinho"], [/coelho|boneca/, "coelho-pano"], [/urso|pelucia/, "urso-cachecol"], [/pato|patinho/, "patinho"], [/quebra/, "quebra-cabeca-jumbo"], [/bloco|letra/, "blocos-letras"], [/bola/, "bola"],
+  [/livro|revista/, "livro"], [/mochila|bolsa/, "mochila-vermelha"],
+];
+const DA_CAT = { roupa: "camiseta-branca", calcado: "tenis-corrida", brinquedo: "urso-cachecol", outro: "mochila-vermelha" };
+export const imagem = (it) => {
+  if (PECAS[it.img]) return it.img;
+  const n = (it.nome || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  return EXEMPLOS.find(([r]) => r.test(n))?.[1] || DA_CAT[it.cat] || DA_CAT.outro;
 };
-export const ficha = (it) => (it.foto ? null : PECAS[it.img] || SEM[it.cat]);
+export const ficha = (it) => (it.foto ? null : PECAS[imagem(it)]);
 const media = (p, k) => p.reduce((s, q) => s + q[k], 0) / p.length;
 export const pendura = (it) => !!ficha(it)?.p;
 export function peca(it, { chao = false, grande = false, alt = "", varal = false, adia = false, cls = "" } = {}) {
   const f = ficha(it);
   if (!f) return `<span class="peca peca--foto ${cls}"><span class="peca__g"><img src="${esc(it.foto)}" alt="${esc(alt)}" draggable="false"></span></span>`;
   const p = !chao && f.p, ox = p ? media(p, 0) : 0.5, oy = p ? media(p, 1) : 1, b = f.b || [0.08, 0.92];
-  const img = f.v ? `<svg viewBox="${f.v}" role="img" aria-label="${esc(alt)}">${f.d}</svg>`
-    : `<img ${adia ? "data-" : ""}src="img/recortes/${it.img}${grande ? "" : "-p"}.webp" alt="${esc(alt)}" width="${f.w}" height="${f.h}" decoding="async" draggable="false">`;
-  return `<span class="peca m-${f.m} ${p ? "no-varal" : "no-chao"} ${cls}" style="--w:${f.w};--h:${f.h};--e:${f.e};--ox:${+ox.toFixed(3)};--oy:${+oy.toFixed(3)};--a:${p ? f.a : 0}deg;--b0:${b[0]};--b1:${b[1]}"${varal && p ? ` data-p='${JSON.stringify(p)}' data-a="${f.a}" data-e="${f.e}"` : ""}><span class="peca__g">${img}${p ? p.map(([x, y]) => `<i class="peg" style="left:${(x * 100).toFixed(1)}%;top:${(y * 100).toFixed(1)}%"></i>`).join("") : ""}</span></span>`;
+  const img = `<img ${adia ? "data-" : ""}src="img/recortes/${imagem(it)}${grande ? "" : "-p"}.webp" alt="${esc(alt)}" width="${f.w}" height="${f.h}" decoding="async" draggable="false">`;
+  return `<span class="peca m-${f.m} ${p ? "no-varal" : "no-chao"} ${cls}" style="--w:${f.w};--h:${f.h};--e:${f.e};--ox:${+ox.toFixed(3)};--oy:${+oy.toFixed(3)};--a:${p ? f.a : 0}deg;--b0:${b[0]};--b1:${b[1]}"${varal && p ? ` data-p='${JSON.stringify(p)}' data-a="${f.a}" data-e="${f.e}"` : ""}><span class="peca__g">${img}</span></span>`;
 }
 /* recorte pequeno sobre um quadradinho de cor, para tabelas e listas */
 export const mini = (it, cls = "") => `<span class="mini t-${tom(it)} ${cls}">${peca(it, { chao: true })}</span>`;
@@ -130,7 +113,6 @@ export function fileiras(itens, f) {
 }
 
 /* ---------- Varal ---------- */
-export const PRENDEDOR = `<i class="peg"></i>`;
 export function varalDe(itens, { rotulo, legenda, antes = "", cls = "", fixo = false } = {}) {
   const abre = (it) => (fixo ? "<span" : `<button type="button" data-id="${it.id}" aria-label="Ver ${esc(it.nome)}"`), fecha = fixo ? "</span>" : "</button>";
   return `<div class="varal ${cls}" role="group" aria-label="${esc(rotulo)}">

@@ -118,7 +118,7 @@ function balanca(o, i, forca, dt, t) {
   o.w += (-o.k * (o.th - vento) - o.c * o.w + forca) * dt; o.th = limite(o.th + o.w * dt, -30, 30);
   o.vy += (-210 * o.dy - 11 * o.vy) * dt; o.dy += o.vy * dt;
 }
-/* a corda passa por todos os prendedores e folga entre uma peça e outra */
+/* a corda passa por todas as peças e folga entre uma peça e outra */
 function estica(itens, curva, x0, x1, linhas) {
   const pts = [[x0, curva(x0)]];
   itens.forEach((o, i) => {
@@ -209,7 +209,7 @@ export function viagem(el, lugar) {
     grupos.forEach((g) => {
       let x = 0; const vao = parseFloat(cs.getPropertyValue("--vao")) || 20;
       g.itens.forEach((o) => { medir1(o); o.dx = x + o.mx; x += o.larg + vao; });
-      g.meio = (x - vao) / 2; g.larg = x - vao;
+      g.meio = (x - vao) / 2; g.larg = x - vao; if (g.larg > W && g.itens[1]) g.meio = g.itens[1].dx - g.itens[1].mx + g.itens[1].larg / 2; // não cabe inteiro: centra a peça principal
     });
   };
   const pinta = () => {

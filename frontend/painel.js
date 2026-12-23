@@ -1,12 +1,12 @@
 // Painel da ONG: quem quer entrar, o que está no varal, quem vem buscar e o que tudo isso rendeu.
-import { $, $$, esc, ph, state, CATS, CONDICOES, render, plural, lista, iniciais, primeiro, data, faz, tamanho, ong, todas, acha, disponiveis, novoId, prazo, faltam, abertaAgora, peca, mini, letra, pendura, ficha, tom, varalDe, abertura, largura, letras, estrelas, trilha, dd, encheDD, ligaDD, tamanhosDD, campo, texto, tipos, chave, busca, confere, limpaErro, notas, ligaNotas, aviso, dialogo, pergunta, gaveta, palco, ligaPecas, espera } from "./comum.js?v=87";
-import { arquivo } from "./dados.js?v=87";
-import { calmo, transicao } from "./movimento.js?v=87";
-import { fatos } from "./doador.js?v=87";
-import { dados, ligaDados, avisos, ligaAvisos, rostoGrande, ligaFoto } from "./perfil.js?v=87";
-import { fazMapa } from "./mapa.js?v=87";
-import { marco, fichaOng } from "./ongs.js?v=87";
-import { toalhas, barras, ligaToalhas } from "./graficos.js?v=87";
+import { imagem, $, $$, esc, ph, state, CATS, CONDICOES, render, plural, lista, iniciais, primeiro, data, faz, tamanho, ong, todas, acha, disponiveis, novoId, prazo, faltam, abertaAgora, peca, mini, letra, pendura, ficha, tom, varalDe, abertura, largura, letras, estrelas, trilha, dd, encheDD, ligaDD, tamanhosDD, campo, texto, tipos, chave, busca, confere, limpaErro, notas, ligaNotas, aviso, dialogo, pergunta, gaveta, palco, ligaPecas, espera } from "./comum.js?v=88";
+import { arquivo } from "./dados.js?v=88";
+import { calmo, transicao } from "./movimento.js?v=88";
+import { fatos } from "./doador.js?v=88";
+import { dados, ligaDados, avisos, ligaAvisos, rostoGrande, ligaFoto } from "./perfil.js?v=88";
+import { fazMapa } from "./mapa.js?v=88";
+import { marco, fichaOng } from "./ongs.js?v=88";
+import { toalhas, barras, ligaToalhas } from "./graficos.js?v=88";
 
 /* ---------- O que a ONG tem agora ---------- */
 const DIA = 864e5, daqui = () => ong().id;
@@ -156,13 +156,13 @@ function novaPeca() {
     <footer class="gaveta__pe"><button class="btn" type="submit">Registrar peça</button><button class="btn btn--linha" type="button" data-fecha>Cancelar</button></footer></form>`, (el, fecha) => {
     const f = $("form", el), pv = $(".gaveta__v", el), it = () => ({ id: 0, nome: f.nome.value.trim(), cat: f.cat.value, tam: f.tam.value });
     const mostra = (nova) => {
-      const x = it(), fc = ficha(x);
+      const x = it(), fc = ficha(x), im = imagem(x); if (im !== pv.dataset.im) { nova = true; pv.dataset.im = im; }
       if (nova) { pv.className = `palco__cena gaveta__v t-${{ roupa: "y", calcado: "s", brinquedo: "m", outro: "c" }[x.cat]} ${fc.p ? "tem-fio" : "tem-chao"}`; pv.innerHTML = `<svg class="palco__fio" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 1Q50 19 100 1"/></svg><div class="palco__p" data-vem="dir"><span class="palco__tam"></span>${peca(x)}</div>`; }
       const t = $(".palco__tam", pv); t.textContent = letra(x); t.dataset.n = letra(x).length;
     };
     ligaDD(el); ligaNotas(el); limpaErro(f); mostra(true);
     $$('[name="cat"]', f).forEach((r) => r.addEventListener("change", () => { const s = CATS[f.cat.value].sizes; encheDD($("[data-dd]", el), s.map((v) => ({ v, l: v })), s[Math.floor(s.length / 2)]); mostra(true); }));
-    f.tam.addEventListener("change", () => mostra());
+    f.tam.addEventListener("change", () => mostra()); f.nome.addEventListener("input", () => mostra());
     f.addEventListener("submit", (e) => {
       e.preventDefault(); const v = confere(f, ["nome"]); if (!v) return;
       const quem = f.doador.value.trim() || "Balcão", pub = $("[data-pub]", f).checked;
@@ -187,8 +187,8 @@ function metaMes() {
   return `<section class="meta" data-rv><div class="meta__t"><h2>${n >= g ? `Meta de ${mes} batida: ${plural(n, "entrega", "entregas")}.` : `${plural(n, "entrega", "entregas")} em ${mes}. ${g - n === 1 ? "Falta 1" : `Faltam ${g - n}`} em ${plural(dias, "dia", "dias")}.`}</h2>
       ${trilha("meta", [10, 15, 25].map((x) => [x, `${x} entregas`]), g, "Meta do mês")}</div>
     <div class="meta__fio" style="--vagas:${vagas}">${FIO}${Array.from({ length: vagas }, (_, i) => { const it = l[i], y = (4 * (i + 0.5)) / vagas * (1 - (i + 0.5) / vagas); return it
-      ? `<button class="vaga" type="button" data-id="${it.id}" style="--y:${y.toFixed(3)}" aria-label="Ver ${esc(it.nome)}">${pendura(it) ? peca(it) : `<i class="peg"></i>${peca(it, { chao: true, cls: "peca--solta" })}`}</button>`
-      : `<span class="vaga" style="--y:${y.toFixed(3)}"><i class="peg"></i></span>`; }).join("")}</div></section>`;
+      ? `<button class="vaga" type="button" data-id="${it.id}" style="--y:${y.toFixed(3)}" aria-label="Ver ${esc(it.nome)}">${pendura(it) ? peca(it) : `${peca(it, { chao: true, cls: "peca--solta" })}`}</button>`
+      : `<span class="vaga" style="--y:${y.toFixed(3)}"></span>`; }).join("")}</div></section>`;
 }
 const semanas = (n) => Array.from({ length: n }, (_, k) => { const a = (n - 1 - k) * 7, b = a + 7, l = tudo(); return { x: data(a + 6), dica: `${data(a + 6)} a ${data(a)}`, vem: l.filter((i) => i.dias >= a && i.dias < b).length, sai: l.filter((i) => i.status === "Doado" && saiuHa(i) >= a && saiuHa(i) < b).length }; });
 const SERIES = [{ k: "vem", nome: "Recebidas", cor: "#e09c14" }, { k: "sai", nome: "Entregues", cor: "#2a4f8f" }];

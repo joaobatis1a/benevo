@@ -1,12 +1,12 @@
 // O que as telas de perfil têm em comum: números no varal, dados que se editam na própria linha, fita métrica e avisos com um brinquedo que reage.
-import { $, $$, esc, ph, CATS, render, iniciais, aviso, peca, pendura } from "./comum.js?v=87";
+import { ficha, $, $$, esc, ph, CATS, render, iniciais, aviso, peca, pendura } from "./comum.js?v=88";
 
 const FIO = `<svg class="bloco__fio" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q50 19 100 1"/></svg>`;
 
 /* ---------- Foto e números ---------- */
 export const rostoGrande = (p) => `<label class="rosto rosto--g" title="Trocar foto do perfil">${p.foto ? `<img src="${esc(p.foto)}" alt="">` : iniciais(p.nome)}<input type="file" id="pfoto" accept="image/*" class="sr" aria-label="Trocar foto do perfil"><span class="rosto__c">${ph("camera", 24)}</span></label>`;
 export const ligaFoto = (p) => $("#pfoto").addEventListener("change", (e) => { const a = e.target.files[0]; if (!a) return; p.foto = URL.createObjectURL(a); aviso("Foto atualizada."); render(); });
-export const placar = (l) => `<div class="etapas etapas--perfil">${l.map(({ t, n, nome, resumo, href, pecas }) => `<a class="etapa t-${t}" href="${href}" data-rv><span class="etapa__p" aria-hidden="true">${FIO}${pecas.filter(pendura).slice(0, 3).map((i) => peca(i)).join("")}</span><span class="etapa__n" data-conta="${n}">${n}</span><span class="etapa__t"><b>${nome}</b><small>${resumo}</small></span></a>`).join("")}</div>`;
+export const placar = (l) => `<div class="etapas etapas--perfil">${l.map(({ t, n, nome, resumo, href, pecas }) => `<a class="etapa t-${t}" href="${href}" data-rv>${pecas.some(pendura) ? `<span class="etapa__p" aria-hidden="true">${FIO}${pecas.filter(pendura).slice(0, 3).map((i) => peca(i)).join("")}</span>` : ""}<span class="etapa__c" aria-hidden="true">${pecas.filter((i) => ficha(i) && !pendura(i)).slice(0, 1).map((i) => peca(i)).join("")}</span><span class="etapa__n" data-conta="${n}">${n}</span><span class="etapa__t"><b>${nome}</b><small>${resumo}</small></span></a>`).join("")}</div>`;
 
 /* ---------- Dados: clicar na linha edita ali mesmo ---------- */
 export const DADOS = [["nome", "Nome"], ["email", "E-mail"], ["telefone", "Telefone"], ["bairro", "Bairro"], ["cidade", "Cidade"]];

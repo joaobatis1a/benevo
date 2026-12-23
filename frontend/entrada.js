@@ -1,22 +1,22 @@
 // Entrada: a mesma corda liga a casa de quem doa, a ONG e a casa de quem recebe.
 // As peças correm por ela enquanto a palavra muda: sobra, segue, serve. Cada etapa é a porta de uma conta.
-import { $, $$, esc, state, peca, largura, fonte } from "./comum.js?v=87";
-import { calmo, viagem, trocaPalavra, cena } from "./movimento.js?v=87";
+import { $, $$, esc, state, peca, largura, fonte } from "./comum.js?v=88";
+import { calmo, viagem, trocaPalavra, cena } from "./movimento.js?v=88";
 
 const PASSOS = [
   { palavra: "sobra", id: "doador", papel: "Quero doar", quem: "Entrar como Ana, doadora", cor: "#f5b93c" },
   { palavra: "segue", id: "ong", papel: "Cuido da ONG", quem: "Entrar como Renata, coordenadora", cor: "#9cc8f0" },
   { palavra: "serve", id: "beneficiario", papel: "Preciso de algo", quem: "Entrar como Carla, beneficiária", cor: "#1f365c" },
 ];
-// a peça do meio dá nome à viagem; as das pontas são baixas, e a legenda cabe embaixo delas
+// só peças que se penduram; a do meio dá nome à viagem e as das pontas são menores, para a legenda caber embaixo
 const VIAGENS = [
-  { pecas: ["tenis-lilas", "cardiga-nordico", "sandalia-rosa"], fala: ["No armário da Ana,<br>o cardigã", "Na Casa Esperança,<br>ele", "No frio do Davi,<br>ele"] },
-  { pecas: ["sandalia-rosa", "urso-cachecol", "tenis-vermelho"], fala: ["No quarto da Júlia,<br>o urso", "Na Casa Esperança,<br>ele", "No abraço da Lia,<br>ele"] },
-  { pecas: ["botinha-coral", "mochila-vermelha", "tenis-cano-alto"], fala: ["No quarto da Ana,<br>a mochila", "Na Casa Esperança,<br>ela", "Nas costas do Davi,<br>ela"] },
-  { pecas: ["tenis-vermelho", "vestido-rosa", "botinha-coral"], fala: ["No armário da Beatriz,<br>o vestido", "Na Casa Esperança,<br>ele", "Na festa da Lia,<br>ele"] },
-  { pecas: ["tenis-cano-alto", "jaqueta-jeans", "luvas-la"], fala: ["No armário da Ana,<br>a jaqueta", "Na Casa Esperança,<br>ela", "No passeio do Davi,<br>ela"] },
-  { pecas: ["luvas-la", "casaco-trancado", "tenis-lilas"], fala: ["Na casa da Renata,<br>o casaco", "Na Casa Esperança,<br>ele", "Nos ombros da Carla,<br>ele"] },
-  { pecas: ["sandalia-rosa", "coelho-pano", "tenis-corrida"], fala: ["No quarto da Sofia,<br>o coelho", "Na Casa Esperança,<br>ele", "No sono da Lia,<br>ele"] },
+  { pecas: ["luvas-la", "cardiga-nordico", "camisa-polo"], fala: ["No armário da Ana,<br>o cardigã", "Na Casa Esperança,<br>ele", "No frio do Davi,<br>ele"] },
+  { pecas: ["casaco-trancado", "vestido-amarelo", "luvas-la"], fala: ["No armário da Júlia,<br>o vestido", "Na Casa Esperança,<br>ele", "No domingo da Lia,<br>ele"] },
+  { pecas: ["camisa-polo", "mochila-vermelha", "jaqueta-clara"], fala: ["No quarto da Ana,<br>a mochila", "Na Casa Esperança,<br>ela", "Nas costas do Davi,<br>ela"] },
+  { pecas: ["vestido-amarelo", "vestido-rosa", "luvas-la"], fala: ["No armário da Beatriz,<br>o vestido", "Na Casa Esperança,<br>ele", "Na festa da Lia,<br>ele"] },
+  { pecas: ["camisa-polo", "jaqueta-jeans", "calca-jeans"], fala: ["No armário da Ana,<br>a jaqueta", "Na Casa Esperança,<br>ela", "No passeio do Davi,<br>ela"] },
+  { pecas: ["mochila-vinho", "casaco-trancado", "luvas-la"], fala: ["Na casa da Renata,<br>o casaco", "Na Casa Esperança,<br>ele", "Nos ombros da Carla,<br>ele"] },
+  { pecas: ["jaqueta-clara", "cardiga-vermelho", "calca-jeans"], fala: ["No quarto da Sofia,<br>o cardigã", "Na Casa Esperança,<br>ele", "No inverno da Lia,<br>ele"] },
 ];
 export function entrada() {
   return `<main class="entrada" data-passo="0">

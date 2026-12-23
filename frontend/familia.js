@@ -1,9 +1,9 @@
 // Área de quem recebe: o que serve em cada pessoa da casa, a reserva e a retirada.
-import { $, $$, esc, ph, state, CATS, CONDICOES, render, plural, lista, primeiro, data, diaSemana, faz, tamanho, ong, disponiveis, deQuem, acha, prazo, faltam, serveEm, peca, tom, letra, bloco, fileiras, varalDe, abertura, trilha, dd, busca, campo, chave, confere, limpaErro, ligaDD, aviso, dialogo, pergunta, palco, ligaPecas } from "./comum.js?v=87";
-import { fatos, ligaPerfil } from "./doador.js?v=87";
-import { DADOS, dados, avisos, placar, rostoGrande, fita, ligaFita } from "./perfil.js?v=87";
-import { marco } from "./ongs.js?v=87";
-import { calmo, transicao } from "./movimento.js?v=87";
+import { $, $$, esc, ph, state, CATS, CONDICOES, render, plural, lista, primeiro, data, diaSemana, faz, tamanho, ong, disponiveis, deQuem, acha, prazo, faltam, serveEm, peca, tom, letra, bloco, fileiras, varalDe, abertura, trilha, dd, busca, campo, chave, confere, limpaErro, ligaDD, aviso, dialogo, pergunta, palco, ligaPecas } from "./comum.js?v=88";
+import { fatos, ligaPerfil } from "./doador.js?v=88";
+import { DADOS, dados, avisos, placar, rostoGrande, fita, ligaFita } from "./perfil.js?v=88";
+import { marco } from "./ongs.js?v=88";
+import { calmo, transicao } from "./movimento.js?v=88";
 
 const daCasa = (p) => !p.quem && p.it && p.it.ong === ong().id;
 export const ativos = () => state.pedidos.filter((p) => p.ativo).map((p) => ({ ...p, it: acha(p.id) })).filter(daCasa);
@@ -180,7 +180,7 @@ export const perfil = {
         ${placar([{ t: "m", n: retirados().length, nome: retirados().length === 1 ? "peça recebida" : "peças recebidas", resumo: "Ver as retiradas", href: "#/beneficiario/pedidos", pecas: retirados().map((x) => x.it) }, { t: "n", n: ativos().length, nome: "para retirar", resumo: ativos().length ? "Ver o código" : "Nada reservado", href: "#/beneficiario/pedidos", pecas: ativos().map((x) => x.it) }])}
         <section class="casa" data-rv><header><h2 class="titulo">Quem mora com você</h2><p>Puxe a fita quando alguém crescer: o varal mostra na hora o que serve.</p></header>
           <div class="casa__l">${p.familia.map(membro).join("")}
-            <button class="membro membro--novo" type="button" data-fam="novo"><span class="membro__v" aria-hidden="true">${FIO}<i class="peg"></i></span>${ph("plus", 30)}<b>Adicionar pessoa</b></button></div></section>
+            <button class="membro membro--novo" type="button" data-fam="novo"><span class="membro__v" aria-hidden="true">${FIO}</span>${ph("plus", 30)}<b>Adicionar pessoa</b></button></div></section>
         <div class="duas">${dados(p, DADOS, { nota: "Só a ONG vê seu e-mail e telefone." })}
           ${avisos("s", "patinho", `${chave("pref", "tamanho", "Quando chegar algo no tamanho", "Assim que entrar uma peça que serve em alguém da casa.", pr.tamanho)}${chave("pref", "prazo", "Lembrete da retirada", "Um dia antes de o prazo acabar.", pr.prazo)}`)}</div>
         <section class="onde onde--viva" data-rv><h2>${esc(o.nome)}</h2><p>${esc(o.end.replace(" · ", ", "))}. ${esc(o.horario)}.</p><span class="onde__p" aria-hidden="true">${peca(marco(o), { chao: true })}</span><a class="btn" href="#/beneficiario/ongs">Ver no mapa</a></section>`,

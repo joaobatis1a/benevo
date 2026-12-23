@@ -1,7 +1,7 @@
 // Área de quem doa.
-import { $, $$, esc, ph, state, CATS, CONDICOES, render, plural, lista, primeiro, iniciais, maiuscula, data, diaSemana, faz, tamanho, ong, minhas, codigoDe, faltam, novoId, peca, pendura, ficha, tom, letra, bloco, fileiras, varalDe, abertura, estrelas, trilha, dd, tamanhosDD, encheDD, ligaDD, campo, texto, tipos, chave, busca, confere, limpaErro, notas, ligaNotas, aviso, dialogo, pergunta, palco, ligaPecas, ligaTrilha } from "./comum.js?v=87";
-import { transicao, revela, varal } from "./movimento.js?v=87";
-import { DADOS, dados, ligaDados, avisos, ligaAvisos, placar, rostoGrande, ligaFoto } from "./perfil.js?v=87";
+import { imagem, $, $$, esc, ph, state, CATS, CONDICOES, render, plural, lista, primeiro, iniciais, maiuscula, data, diaSemana, faz, tamanho, ong, minhas, codigoDe, faltam, novoId, peca, pendura, ficha, tom, letra, bloco, fileiras, varalDe, abertura, estrelas, trilha, dd, tamanhosDD, encheDD, ligaDD, campo, texto, tipos, chave, busca, confere, limpaErro, notas, ligaNotas, aviso, dialogo, pergunta, palco, ligaPecas, ligaTrilha } from "./comum.js?v=88";
+import { transicao, revela, varal } from "./movimento.js?v=88";
+import { DADOS, dados, ligaDados, avisos, ligaAvisos, placar, rostoGrande, ligaFoto } from "./perfil.js?v=88";
 
 /* as três etapas da Benevo organizam tudo: o que sobra, o que segue e o que serve */
 export const ETAPAS = [
@@ -32,12 +32,12 @@ export const inicio = {
       ativa: "inicio",
       abre: abertura({ palavra: "sobra", h1: "O que mais sobra aí?", cls: "cena--casa",
         dentro: varalDe(r.slice(0, 11), { rotulo: "Suas últimas doações", legenda: (i) => `<b>${esc(i.nome)}</b>${linhaDe(i)}`,
-          antes: `<span class="varal__i varal__i--acao"><a class="btn btn--g" href="#/doador/doar" data-p="[[0.14,0.1],[0.86,0.1]]" data-a="0" data-e="0.7">Doar uma peça<i class="peg" style="left:14%;top:10%"></i><i class="peg" style="left:86%;top:10%"></i></a></span>` }) }),
+          antes: `<span class="varal__i varal__i--acao"><a class="btn btn--g" href="#/doador/doar" data-p="[[0.14,0.1],[0.86,0.1]]" data-a="0" data-e="0.7">Doar uma peça</a></span>` }) }),
       folha: `
         <div class="frase"><h2>${doadas ? `Seu guarda-roupa já vestiu <b>${plural(doadas, "pessoa", "pessoas")}</b>.` : "Sua primeira peça vai vestir alguém daqui de perto."}</h2></div>
-        <div class="etapas">${ETAPAS.map((e) => { const l = r.filter((i) => i.status === e.st), pend = l.filter(pendura);
+        <div class="etapas">${ETAPAS.map((e) => { const l = r.filter((i) => i.status === e.st), pend = l.filter(pendura), chao = l.filter((i) => ficha(i) && !pendura(i));
           return `<a class="etapa t-${e.t}" href="#/doador/doacoes" data-etapa="${e.k}" data-rv>
-            <span class="etapa__p" aria-hidden="true"><svg class="bloco__fio" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 1Q50 19 100 1"/></svg>${pend.slice(0, 5).map((i) => peca(i)).join("")}</span>
+            ${pend.length ? `<span class="etapa__p" aria-hidden="true"><svg class="bloco__fio" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 1Q50 19 100 1"/></svg>${pend.slice(0, 5).map((i) => peca(i)).join("")}</span>` : ""}<span class="etapa__c" aria-hidden="true">${chao.slice(0, 1).map((i) => peca(i)).join("")}</span>
             <span class="etapa__n" data-conta="${l.length}">${l.length}</span><span class="etapa__t"><b>${e.curto}</b><small>${e.resumo}</small></span></a>`; }).join("")}</div>
         ${metaHtml()}`,
     };
@@ -46,7 +46,7 @@ export const inicio = {
 };
 const ligaEtapas = () => $$("[data-etapa]").forEach((a) => a.addEventListener("click", () => { state.filter = { cat: "todas", q: "" }; state.vaiPara = a.dataset.etapa; }));
 
-/* A meta do mês em prendedores: os cheios já têm peça, os vazios esperam uma */
+/* A meta do mês na corda: cada lugar tem uma peça ou espera uma */
 function metaHtml() {
   const g = state.goal, l = recentes().filter((i) => i.dias < new Date().getDate()), n = l.length, mes = new Date().toLocaleDateString("pt-BR", { month: "long" });
   return `<section class="meta" data-rv>
@@ -54,8 +54,8 @@ function metaHtml() {
       ${trilha("goal", [5, 10, 15].map((x) => [x, `${x} peças`]), g, "Meta do mês")}</div>
     <div class="meta__fio"><svg class="bloco__fio" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q50 19 100 1"/></svg>
       ${Array.from({ length: Math.max(g, 1) }, (_, i) => { const it = l[i], y = (4 * (i + 0.5)) / g * (1 - (i + 0.5) / g); return it
-        ? `<button class="vaga" type="button" data-id="${it.id}" style="--y:${y.toFixed(3)};--i:${i}" aria-label="Ver ${esc(it.nome)}">${pendura(it) ? peca(it) : `<i class="peg"></i>${peca(it, { chao: true, cls: "peca--solta" })}`}</button>`
-        : `<a class="vaga vaga--livre" href="#/doador/doar" style="--y:${y.toFixed(3)};--i:${i}" aria-label="Doar uma peça"><i class="peg"></i></a>`; }).join("")}</div>
+        ? `<button class="vaga" type="button" data-id="${it.id}" style="--y:${y.toFixed(3)};--i:${i}" aria-label="Ver ${esc(it.nome)}">${pendura(it) ? peca(it) : `${peca(it, { chao: true, cls: "peca--solta" })}`}</button>`
+        : `<a class="vaga vaga--livre" href="#/doador/doar" style="--y:${y.toFixed(3)};--i:${i}" aria-label="Doar uma peça"></a>`; }).join("")}</div>
   </section>`;
 }
 const ligaMeta = () => $$("[data-goal]").forEach((b) => b.addEventListener("click", () => { state.goal = +b.dataset.goal; setTimeout(render, 260); }));
@@ -203,10 +203,10 @@ export const doar = {
     const f = $("#f"), pv = $("#previa"), campoTam = $("[data-dd]", f), solta = $("#solta"); let foto = "";
     const x = () => ({ id: 0, nome: f.nome.value.trim() || "Sua peça", cat: f.cat.value, tam: f.tam.value, cond: +(f.cond.value || 0), foto });
     const mostra = (nova) => {
-      const it = x(), fc = ficha(it);
+      const it = x(), fc = ficha(it), im = imagem(it); if (im !== pv.dataset.im) { nova = true; pv.dataset.im = im; }
       if (nova || !$(".peca", pv)) { pv.className = `palco__cena t-${{ roupa: "y", calcado: "s", brinquedo: "m", outro: "c" }[it.cat]} ${!fc ? "tem-foto" : fc.p ? "tem-fio" : "tem-chao"}`; pv.innerHTML = `<svg class="palco__fio" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q50 19 100 1"/></svg><div class="palco__p" data-vem="dir"><span class="palco__tam" aria-hidden="true"></span>${peca(it, { grande: true })}</div><div class="palco__leg"><b></b><span></span></div>`; }
       const t = $(".palco__tam", pv); if (t.textContent !== letra(it)) { t.textContent = letra(it); t.dataset.n = letra(it).length; t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop"); }
-      $(".palco__leg b", pv).textContent = it.nome; $(".palco__leg span", pv).textContent = `${it.tam === "Único" ? "Tamanho único" : it.cat === "brinquedo" ? it.tam : "Tamanho " + it.tam}, ${CONDICOES[it.cond - 1].toLowerCase()}`;
+      $(".palco__leg b", pv).textContent = it.nome; $(".palco__leg span", pv).textContent = `${it.tam === "Único" ? "Tamanho único" : it.cat === "brinquedo" ? it.tam : "Tamanho " + it.tam}, ${CONDICOES[it.cond - 1].toLowerCase()}${it.foto ? "" : ". Imagem de exemplo, até você pôr a foto."}`;
     };
     ligaNotas(f); limpaErro(f); mostra(true);
     $$('[name="cat"]', f).forEach((r) => r.addEventListener("change", () => { const s = CATS[f.cat.value].sizes; encheDD(campoTam, s.map((v) => ({ v, l: v })), s[Math.floor(s.length / 2)]); mostra(true); }));
