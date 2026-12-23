@@ -1,32 +1,39 @@
 # Créditos das fotos
 
-Fotos do Wikimedia Commons, usadas no protótipo sob as licenças indicadas.
+As 35 peças do site são fotos reais do Wikimedia Commons, usadas sob as licenças abaixo. O fundo foi removido em todas, e algumas receberam pequenos retoques. Os recortes, em `recortes/`, seguem a licença da foto original.
 
-- `jaqueta-jeans.jpg`: 1980s blue denim jacket, Finland – 02.jpg, por Etelä-Karjalan museo, CC BY 4.0. https://commons.wikimedia.org/wiki/File:1980s_blue_denim_jacket,_Finland_%E2%80%93_02.jpg
-- `tenis-corrida.jpg`: Saucony Type A8.jpg, por Tiia Monto, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Saucony_Type_A8.jpg
-- `quebra-cabeca.jpg`: Puzzle, jigsaw (AM 1994.10-4).jpg, por Ernest Nister; Frank Algernon Stewart; E.P. Dutton & Co., CC BY 4.0. https://commons.wikimedia.org/wiki/File:Puzzle,_jigsaw_(AM_1994.10-4).jpg
-- `casaco-la.jpg`: Cinema Modernissimo - Vittorio De Sica, cappotto 01.jpg, por SunOfErat, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Cinema_Modernissimo_-_Vittorio_De_Sica,_cappotto_01.jpg
-- `mochila-vermelha.jpg`: School bag backpack.jpg, por Gamingforfun365, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:School_bag_backpack.jpg
-- `camiseta-branca.jpg`: Worn T-shirt white.png, por m:User:Taylor_49, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Worn_T-shirt_white.png
-- `galocha-amarela.jpg`: Hai boots.JPG, por Reettamarjaana, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Hai_boots.JPG
-- `blocos-letras.jpg`: Read' Spelled out in wooden learning blocks with stacked blocks in the background. - 51070730562.jpg, por perpetual.fostering, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Read%27_Spelled_out_in_wooden_learning_blocks_with_stacked_blocks_in_the_background._-_51070730562.jpg
-- `moletom-amarelo.jpg`: Coat "modern times" (AM 2019.18.1-7).jpg, por Miss Crabb; Kristine Crabb, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Coat_%22modern_times%22_(AM_2019.18.1-7).jpg
-- `jaqueta-clara.jpg`: 1980s blue denim jacket, Finland – 01.jpg, por Etelä-Karjalan museo, CC BY 4.0. https://commons.wikimedia.org/wiki/File:1980s_blue_denim_jacket,_Finland_%E2%80%93_01.jpg
-- `botas-borracha.jpg`: Sailing boots.jpg, por Helmardine, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sailing_boots.jpg
-- `quebra-cabeca-europa.jpg`: Puzzle, jigsaw (AM 1999.104.11-1).jpg, por "Mere", CC BY 4.0. https://commons.wikimedia.org/wiki/File:Puzzle,_jigsaw_(AM_1999.104.11-1).jpg
-- `blocos-madeira.jpg`: Two sets of wooden unit blocks.jpeg, por User:Ragesoss, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Two_sets_of_wooden_unit_blocks.jpeg
-- `camiseta-estampada.jpg`: Wiki Loves Bangla T-Shirt White.jpg, por Moheen Reeyad, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wiki_Loves_Bangla_T-Shirt_White.jpg
-- `tenis-lilas.jpg`: OutDoor 2018, Friedrichshafen (1X7A0382-HDR).jpg, por Matti Blume, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:OutDoor_2018,_Friedrichshafen_(1X7A0382-HDR).jpg
-- `kit-escolar.jpg`: Back to school snacks water bottle notebook backpack (20503811429).jpg, por Personal Creations, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Back_to_school_snacks_water_bottle_notebook_backpack_(20503811429).jpg
-
-- `carrinho-pedal.jpg`: Yellow toy car.jpg, por Jebulon, CC0. https://commons.wikimedia.org/wiki/File:Yellow_toy_car.jpg
-- `carrinho-azul.jpg`: Toy car (AM 1996.165.108-7).jpg, por Fun Ho! Toy Company, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Toy_car_(AM_1996.165.108-7).jpg
-- `urso-cachecol.jpg`: Steiff Teddy Bear.jpg, por Unknown authorUnknown author, Public domain. https://commons.wikimedia.org/wiki/File:Steiff_Teddy_Bear.jpg
-- `sueter-listrado.jpg`: Sweater knitted on V-bed flat machine.jpg, por Elkágyé, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sweater_knitted_on_V-bed_flat_machine.jpg
-- `sapatinho-trico.jpg`: Dog sweater 2.jpg, por Sciencia58, CC0. https://commons.wikimedia.org/wiki/File:Dog_sweater_2.jpg
-- `sandalia-rosa.jpg`: Lost and abandoned child's sandal in Sandvik, Lysekil 1.jpg, por W.carter, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Lost_and_abandoned_child%27s_sandal_in_Sandvik,_Lysekil_1.jpg
-- `vestido-branco.jpg`: Child's dress cake.jpg, por Gandydancer, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Child%27s_dress_cake.jpg
-- `vestido-rosa.jpg`: Child's Dress LACMA AC1997.191.20.jpg, por autor desconhecido, Public domain. https://commons.wikimedia.org/wiki/File:Child%27s_Dress_LACMA_AC1997.191.20.jpg
-- `castelo-madeira.jpg`: Wooden toy castle.jpg, por Lars A, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wooden_toy_castle.jpg
-- `blocos-montar.jpg`: Two sets of wooden unit blocks.jpeg, por User:Ragesoss, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Two_sets_of_wooden_unit_blocks.jpeg
-- `quebra-cabeca-jumbo.jpg`: Cut-up Jumbo jigsaw puzzle box lid.jpg, por Peter G. Thomson, Public domain. https://commons.wikimedia.org/wiki/File:Cut-up_Jumbo_jigsaw_puzzle_box_lid.jpg
+- `blocos-letras`: Read' Spelled out in wooden learning blocks with stacked blocks in the background. - 51070730562.jpg, por perpetual.fostering, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Read%27_Spelled_out_in_wooden_learning_blocks_with_stacked_blocks_in_the_background._-_51070730562.jpg
+- `bola`: USL 2007 Soccer Ball (437713249).jpg, por Jarrett Campbell from Cary, NC, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:USL_2007_Soccer_Ball_(437713249).jpg
+- `botas-borracha`: Sailing boots.jpg, por Helmardine, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sailing_boots.jpg
+- `botinha-coral`: Pink booties - Flickr - Aine D.jpg, por Aine (Madison, WI), CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Pink_booties_-_Flickr_-_Aine_D.jpg
+- `calca-jeans`: Children's clothing in Norway in the 1950s-1960s. Trousers (jeans) for young boys. "WILD WEST Dale-Sanfor" brand. Worn, mended DSC02605.jpg, por Wolfmann, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Children%27s_clothing_in_Norway_in_the_1950s-1960s._Trousers_(jeans)_for_young_boys._%22WILD_WEST_Dale-Sanfor%22_brand._Worn,_mended_DSC02605.jpg
+- `caminhao`: 2019-11-23.Spielzeug-LKW.fruehe1960er.02c.jpg, por Caffeelix, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2019-11-23.Spielzeug-LKW.fruehe1960er.02c.jpg
+- `camisa-polo`: Shirt, PT (AM 1979.59-1).jpg, por autor não informado, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Shirt,_PT_(AM_1979.59-1).jpg
+- `camiseta-branca`: Worn T-shirt white.png, por m:User:Taylor_49, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Worn_T-shirt_white.png
+- `camiseta-estampada`: Wiki Loves Bangla T-Shirt White.jpg, por Moheen Reeyad, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wiki_Loves_Bangla_T-Shirt_White.jpg
+- `cardiga-nordico`: Example of binge knitting.jpg, por Hallands kulturhistoriska museum, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Example_of_binge_knitting.jpg
+- `cardiga-vermelho`: Cardigan, sweater.JPG, por Rovdyr, CC BY 2.5. https://commons.wikimedia.org/wiki/File:Cardigan,_sweater.JPG
+- `carrinho-azul`: Toy car (AM 1996.165.108-7).jpg, por Fun Ho! Toy Company, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Toy_car_(AM_1996.165.108-7).jpg
+- `carrinho-pedal`: Yellow toy car.jpg, por Jebulon, CC0. https://commons.wikimedia.org/wiki/File:Yellow_toy_car.jpg
+- `casaco-trancado`: Aran cardigan.jpg, por Lisa Dusseault, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Aran_cardigan.jpg
+- `cavalinho`: The Childrens Museum of Indianapolis - Rocking Horse.jpg, por autor não informado, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:The_Childrens_Museum_of_Indianapolis_-_Rocking_Horse.jpg
+- `chinelo`: Bug Bunny Flip-flops.jpg, por Peachyeung316, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Bug_Bunny_Flip-flops.jpg
+- `coelho-pano`: "John Bunny" Stuffed Toy Rabbit, por Ross and Ross, Public domain. https://commons.wikimedia.org/wiki/File:%22John_Bunny%22_Stuffed_Toy_Rabbit_-_DPLA_-_80fe1b699959c17717458822e144fae4_(page_1).jpg
+- `galocha-amarela`: Hai boots.JPG, por Reettamarjaana, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Hai_boots.JPG
+- `jaqueta-clara`: 1980s blue denim jacket, Finland – 01.jpg, por Etelä-Karjalan museo, CC BY 4.0. https://commons.wikimedia.org/wiki/File:1980s_blue_denim_jacket,_Finland_%E2%80%93_01.jpg
+- `jaqueta-jeans`: 1980s blue denim jacket, Finland – 02.jpg, por Etelä-Karjalan museo, CC BY 4.0. https://commons.wikimedia.org/wiki/File:1980s_blue_denim_jacket,_Finland_%E2%80%93_02.jpg
+- `livro`: The Tower Treasure (book cover).jpg, por Walter S. Rogers, Public domain. https://commons.wikimedia.org/wiki/File:The_Tower_Treasure_(book_cover).jpg
+- `luvas-la`: Estonian traditional mittens.jpg, por Liilia Moroz, CC0. https://commons.wikimedia.org/wiki/File:Estonian_traditional_mittens.jpg
+- `mochila-vermelha`: School bag backpack.jpg, por Gamingforfun365, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:School_bag_backpack.jpg
+- `mochila-vinho`: Red and blue champion backpack.jpg, por I AM GOING TO DRINK OCEAN WATER, CC0. https://commons.wikimedia.org/wiki/File:Red_and_blue_champion_backpack.jpg
+- `patinho`: 1 Yellow rubber duck.jpg, por Pieter de derde, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:1_Yellow_rubber_duck.jpg
+- `quebra-cabeca-jumbo`: Cut-up Jumbo jigsaw puzzle box lid.jpg, por Peter G. Thomson, Public domain. https://commons.wikimedia.org/wiki/File:Cut-up_Jumbo_jigsaw_puzzle_box_lid.jpg
+- `sandalia-rosa`: Lost and abandoned child's sandal in Sandvik, Lysekil 1.jpg, por W.carter, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Lost_and_abandoned_child%27s_sandal_in_Sandvik,_Lysekil_1.jpg
+- `tenis-cano-alto`: Converse shoes in red, blue and green cotton.jpg, por Menswear Market, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Converse_shoes_in_red,_blue_and_green_cotton.jpg
+- `tenis-corrida`: Saucony Type A8.jpg, por Tiia Monto, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Saucony_Type_A8.jpg
+- `tenis-lilas`: OutDoor 2018, Friedrichshafen (1X7A0382-HDR).jpg, por Matti Blume, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:OutDoor_2018,_Friedrichshafen_(1X7A0382-HDR).jpg
+- `tenis-vermelho`: Converse All Star low top red.jpg, por Rachmaninoff, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Converse_All_Star_low_top_red.jpg
+- `triciclo`: Very old toy childrens transport vehicle tricycle , pic4.JPG, por Alf van Beem, CC0. https://commons.wikimedia.org/wiki/File:Very_old_toy_childrens_transport_vehicle_tricycle_,_pic4.JPG
+- `urso-cachecol`: Steiff Teddy Bear.jpg, por Unknown authorUnknown author, Public domain. https://commons.wikimedia.org/wiki/File:Steiff_Teddy_Bear.jpg
+- `vestido-amarelo`: Girls-ruffled-polka-dot-dresses-463457.jpg, por Haramjada, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Girls-ruffled-polka-dot-dresses-463457.jpg
+- `vestido-rosa`: Child's Dress LACMA AC1997.191.20.jpg, por autor desconhecido, Public domain. https://commons.wikimedia.org/wiki/File:Child%27s_Dress_LACMA_AC1997.191.20.jpg
