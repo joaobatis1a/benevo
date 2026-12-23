@@ -1,5 +1,5 @@
 // Motor do mapa: ruas do OpenStreetMap pintadas com as cores da Benevo, só a Região Metropolitana do Recife e sempre em 2D.
-import { calmo, aoSair } from "./movimento.js?v=87";
+import { calmo, aoSair } from "./movimento.js?v=88";
 
 export const RMR = { n: -7.72, s: -8.42, w: -35.24, e: -34.8 };
 export const RECIFE = [-8.075, -34.905];
@@ -73,18 +73,15 @@ export function fazMapa(el, { tema = "sol", folga = () => 60, esquerda = () => 0
   map.on("style.load", liga);
   baixa().then((e) => { if (!vivo) return; map.setStyle(pinta(e, K), { diff: false }); map.once("idle", () => el.classList.add("tem-ruas")); }).catch(() => vivo && falha());
 
-  /* etiquetas: embaixo da peça; se não couber, vai para um dos lados; em último caso, some */
-  const bate = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+  /* o nome fica embaixo da peça; sobe se fosse cobrir o "você", e nunca passa da borda do mapa */
   let q = 0;
   const arruma = () => {
-    const vis = marcos.filter((m) => (m.t || m.eu) && !m.el.classList.contains("is-fora"));
-    vis.forEach((m) => { const p = map.project(ll(m.p)); if (m.eu) { const l = m.eu.offsetWidth, a = m.eu.offsetHeight; m.corpo = [p.x - l / 2 - 4, p.y - a * .55, l + 8, a]; return; } m.x = p.x; m.y = p.y + m.dy; m.lt ||= m.t.offsetWidth; m.corpo = [m.x - m.la / 2, m.y - m.al, m.la, m.al]; });
-    const x0 = esquerda() + 6, x1 = gl.clientWidth - 6;
-    const postas = [];
-    vis.filter((m) => m.t).sort((a, b) => (b.ordem?.() || 0) - (a.ordem?.() || 0)).forEach((m) => {
-      const meio = m.y - m.al * 0.5 - 13, op = [["", [m.x - m.lt / 2 - 4, m.y + 2, m.lt + 8, 26]], ["is-dir", [m.x + m.lg / 2 + 6, meio, m.lt + 8, 26]], ["is-esq", [m.x - m.lg / 2 - m.lt - 14, meio, m.lt + 8, 26]]];
-      const cabe = op.find(([, r]) => r[0] > x0 && r[0] + r[2] < x1 && !postas.some((o) => bate(o, r)) && !vis.some((o) => o !== m && bate(o.corpo, r)));
-      m.t.classList.toggle("is-off", !cabe); m.t.classList.toggle("is-dir", cabe?.[0] === "is-dir"); m.t.classList.toggle("is-esq", cabe?.[0] === "is-esq"); if (cabe) postas.push(cabe[1]);
+    const eu = marcos.find((m) => m.eu), pe = eu && map.project(ll(eu.p)), x0 = esquerda() + 10, x1 = gl.clientWidth - 10;
+    marcos.forEach((m) => {
+      if (!m.t) return;
+      const p = map.project(ll(m.p)), l = (m.t.offsetWidth || 0) / 2, y = p.y + m.dy;
+      m.t.style.setProperty("--dx", `${Math.max(x0 - (p.x - l), 0) - Math.max(p.x + l - x1, 0)}px`);
+      m.t.classList.toggle("is-cima", !!pe && Math.abs(pe.x - p.x) < l + eu.eu.offsetWidth / 2 && pe.y > y - 10 && pe.y < y + 80);
     });
   };
   const fila = () => { cancelAnimationFrame(q); q = requestAnimationFrame(() => vivo && arruma()); };
@@ -96,13 +93,13 @@ export function fazMapa(el, { tema = "sol", folga = () => 60, esquerda = () => 0
   const ms = (v) => (calmo ? 0 : v);
   return {
     map, tema: K,
-    poe(p, html, { cls = "", ancora = "bottom", ordem, desvio = [0, 0] } = {}) {
+    poe(p, html, { cls = "", ancora = "bottom", desvio = [0, 0] } = {}) {
       const d = document.createElement("div"); d.className = "pino " + cls; d.innerHTML = html;
-      const mk = new lib.Marker({ element: d, anchor: ancora, offset: desvio }).setLngLat(ll(p)).addTo(map), corpo = d.querySelector(".peca") || d;
-      const m = { el: d, p, ordem, dy: desvio[1], eu: cls.includes("--eu") && d.querySelector("b"), t: d.querySelector(".pino__t"), lt: 0, lg: corpo.offsetWidth, la: Math.min(corpo.offsetWidth, 90), al: corpo.offsetHeight, x: 0, y: 0, move(n) { m.p = n; mk.setLngLat(ll(n)); fila(); }, tira() { mk.remove(); marcos.splice(marcos.indexOf(m), 1); } };
+      const mk = new lib.Marker({ element: d, anchor: ancora, offset: desvio }).setLngLat(ll(p)).addTo(map);
+      const m = { el: d, p, dy: desvio[1], eu: cls.includes("--eu") && d.querySelector("b"), t: d.querySelector(".pino__t"), move(n) { m.p = n; mk.setLngLat(ll(n)); fila(); }, tira() { mk.remove(); marcos.splice(marcos.indexOf(m), 1); } };
       marcos.push(m); fila(); return m;
     },
-    arruma: () => { marcos.forEach((m) => { m.lt = 0; }); fila(); },
+    arruma: () => fila(),
     enquadra(ps, anima = true, max = 13.4) { const b = new lib.LngLatBounds(); ps.forEach((p) => b.extend(ll(p))); map.fitBounds(b, { padding: folga(), maxZoom: max, duration: anima ? ms(1500) : 0, essential: true, easing: (t) => 1 - (1 - t) ** 4 }); },
     vai(p, z, folgas = {}) { map.jumpTo({ center: ll(p), zoom: z, padding: { top: 0, right: 0, bottom: 0, left: 0, ...folgas } }); },
     voa(p, z = map.getZoom()) { map.easeTo({ center: ll(p), zoom: z, duration: ms(900), essential: true }); },

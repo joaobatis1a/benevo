@@ -1,7 +1,7 @@
 // ONGs no mapa: uma peça de verdade marca cada uma, e um varal liga a sua casa até a escolhida.
-import { $, $$, esc, ph, state, ONGS, render, plural, ong, todas, peca, abertaAgora, trilha, busca, varalDe, aviso, espera } from "./comum.js?v=87";
-import { calmo, varal, transicao } from "./movimento.js?v=87";
-import { fazMapa, BAIRROS, RECIFE, distKm, fmtKm, naRMR } from "./mapa.js?v=87";
+import { $, $$, esc, ph, state, ONGS, render, plural, ong, todas, peca, abertaAgora, trilha, busca, varalDe, aviso, espera } from "./comum.js?v=88";
+import { calmo, varal, transicao } from "./movimento.js?v=88";
+import { fazMapa, BAIRROS, RECIFE, distKm, fmtKm, naRMR } from "./mapa.js?v=88";
 
 const MARCO = { esperanca: "urso-cachecol", vestir: "caminhao", abraco: "patinho", cuidar: "triciclo", acolhem: "vestido-amarelo", amarela: "vestido-rosa", recomeco: "carrinho-azul" };
 const TOM = { esperanca: "s", vestir: "m", abraco: "s", cuidar: "c", acolhem: "s", amarela: "m", recomeco: "y" };
@@ -55,7 +55,7 @@ export const mapa = {
     const M = fazMapa($("#mapa"), { tema: state.session === "beneficiario" ? "noite" : "sol", esquerda: () => (celular() ? 0 : painel.offsetLeft + painel.offsetWidth), folga: () => (celular() ? { top: sel ? 214 : 178, bottom: 114, left: 54, right: 54 } : { top: sel ? 278 : 232, bottom: 84, left: painel.offsetWidth + 116, right: 96 }) });
     const pinos = new Map();
     if (M) {
-      ONGS.slice().sort((a, b) => b.lat - a.lat).forEach((o, i) => { const p = M.poe([o.lat, o.lng], `<button type="button" class="pino__b" data-oid="${o.id}" aria-label="${esc(o.nome)}" style="--i:${i}">${peca(marco(o), { chao: true })}<span class="pino__t">${esc(o.nome)}</span></button>`, { ordem: () => (o.id === sel ? 4 : o.id === ong().id ? 3 : 1), desvio: [0, distKm(org.p, [o.lat, o.lng]) < 1 ? -30 : 0] }); p.el.style.zIndex = 10 + i; p.base = 10 + i; pinos.set(o.id, p); });
+      ONGS.slice().sort((a, b) => b.lat - a.lat).forEach((o, i) => { const p = M.poe([o.lat, o.lng], `<button type="button" class="pino__b" data-oid="${o.id}" aria-label="${esc(o.nome)}" style="--i:${i}">${peca(marco(o), { chao: true })}<span class="pino__t">${esc(o.nome)}</span></button>`, { desvio: [0, distKm(org.p, [o.lat, o.lng]) < 1 ? -30 : 0] }); p.el.style.zIndex = 10 + i; p.base = 10 + i; pinos.set(o.id, p); });
       if (naRMR(org.p)) { eu = M.poe(org.p, `<span class="eu-m" role="img" aria-label="Você está aqui">${`<b aria-hidden="true">${[..."você"].map((l, k) => `<i style="--k:${k}">${l}</i>`).join("")}</b>`.repeat(2)}</span>`, { cls: "pino--eu", ancora: "center" }).el; eu.style.zIndex = 9; }
       M.enquadra([...ONGS.map((o) => [o.lat, o.lng]), org.p], false);
     }
@@ -79,7 +79,7 @@ export const mapa = {
       etiqueta?.tira(); etiqueta = null;
       const lugar = [o.lat, o.lng]; M.enquadra([lugar, org.p]);
       if (!calmo) eu?.firstElementChild.animate([{ rotate: "0deg" }, { rotate: "-13deg" }, { rotate: "9deg" }, { rotate: "-5deg" }, { rotate: "0deg" }], { duration: 1700, delay: 260, easing: "ease-out" }); // a corda puxa a palavra
-      const meio = M.fio(org.p, lugar, () => { if (n === vez) etiqueta = M.poe(meio, `<span class="pino__km">${fmtKm(distKm(org.p, lugar))}</span>`, { cls: "pino--km", ancora: "center" }); if (etiqueta) etiqueta.el.style.zIndex = 62; });
+      const meio = M.fio(org.p, lugar, () => { if (n === vez && distKm(org.p, lugar) >= 1) etiqueta = M.poe(meio, `<span class="pino__km">${fmtKm(distKm(org.p, lugar))}</span>`, { cls: "pino--km", ancora: "center" }); if (etiqueta) etiqueta.el.style.zIndex = 62; });
     };
     const fecha = () => {
       vez++; const era = sel; sel = null; state.mapSel = null; painel.classList.remove("tem-ficha"); $(".mapa__l").inert = false; ficha.inert = true;
