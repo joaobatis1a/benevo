@@ -1,7 +1,7 @@
 // ONGs no mapa: uma peça de verdade marca cada uma, e um varal liga a sua casa até a escolhida.
-import { $, $$, esc, ph, state, ONGS, render, plural, ong, todas, peca, abertaAgora, trilha, busca, varalDe, aviso, espera } from "./comum.js?v=88";
-import { calmo, varal, transicao } from "./movimento.js?v=88";
-import { fazMapa, BAIRROS, RECIFE, distKm, fmtKm, naRMR } from "./mapa.js?v=88";
+import { $, $$, esc, ph, state, ONGS, render, plural, ong, todas, peca, abertaAgora, trilha, busca, varalDe, aviso, espera } from "./comum.js?v=89";
+import { calmo, varal, transicao } from "./movimento.js?v=89";
+import { fazMapa, BAIRROS, RECIFE, distKm, fmtKm, naRMR } from "./mapa.js?v=89";
 
 const MARCO = { esperanca: "urso-cachecol", vestir: "caminhao", abraco: "patinho", cuidar: "triciclo", acolhem: "vestido-amarelo", amarela: "vestido-rosa", recomeco: "carrinho-azul" };
 const TOM = { esperanca: "s", vestir: "m", abraco: "s", cuidar: "c", acolhem: "s", amarela: "m", recomeco: "y" };

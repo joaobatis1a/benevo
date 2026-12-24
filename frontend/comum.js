@@ -1,8 +1,8 @@
 // Peças, cartões, campos e janelas usados em todas as áreas da Benevo.
-import { ph } from "./icons.js?v=88";
-import { state, CATS, CONDICOES, ONGS } from "./dados.js?v=88";
-import { PECAS } from "./pecas.js?v=88";
-import { calmo, transicao } from "./movimento.js?v=88";
+import { ph } from "./icons.js?v=89";
+import { state, CATS, CONDICOES, ONGS } from "./dados.js?v=89";
+import { PECAS } from "./pecas.js?v=89";
+import { calmo, transicao } from "./movimento.js?v=89";
 
 export { ph, state, CATS, CONDICOES, ONGS };
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

@@ -1,11 +1,11 @@
 // Benevo: rotas, barra do topo e troca de telas. Tudo roda em memória, sem servidor.
-import { $, $$, esc, ph, state, ong, iniciais, minhas, disponiveis, ligaRender, ligaDD, ligaTrilha, adianta } from "./comum.js?v=88";
-import { recolhe, revela, conta, cena, varal, capsula, lateral, transicao } from "./movimento.js?v=88";
-import { entrada, ligaEntrada } from "./entrada.js?v=88";
-import * as doador from "./doador.js?v=88";
-import * as familia from "./familia.js?v=88";
-import * as ongs from "./ongs.js?v=88";
-import * as painel from "./painel.js?v=88";
+import { $, $$, esc, ph, state, ong, iniciais, minhas, disponiveis, ligaRender, ligaDD, ligaTrilha, adianta } from "./comum.js?v=89";
+import { recolhe, revela, conta, cena, varal, capsula, lateral, transicao } from "./movimento.js?v=89";
+import { entrada, ligaEntrada } from "./entrada.js?v=89";
+import * as doador from "./doador.js?v=89";
+import * as familia from "./familia.js?v=89";
+import * as ongs from "./ongs.js?v=89";
+import * as painel from "./painel.js?v=89";
 
 const AREAS = {
   doador: {

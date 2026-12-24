@@ -1,5 +1,5 @@
 // Motor do mapa: ruas do OpenStreetMap pintadas com as cores da Benevo, só a Região Metropolitana do Recife e sempre em 2D.
-import { calmo, aoSair } from "./movimento.js?v=88";
+import { calmo, aoSair } from "./movimento.js?v=89";
 
 export const RMR = { n: -7.72, s: -8.42, w: -35.24, e: -34.8 };
 export const RECIFE = [-8.075, -34.905];

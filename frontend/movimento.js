@@ -247,11 +247,10 @@ export function viagem(el, lugar) {
 }
 
 /* ---------- Barra do topo ----------
-   Solta no começo da página, vira cápsula ao rolar, encolhe ao descer e abre de novo ao subir ou passar o mouse. */
+   Solta no começo da página, vira cápsula ao rolar e fica assim. */
 export function capsula(topo, { sempre = false } = {}) {
   const cap = $(".cap", topo), vaos = $$(".cap__vao", topo), nav = $(".cap__nav", topo), tinta = $(".cap__tinta", topo);
   const links = nav ? $$("a", nav) : [], atual = links.find((a) => a.hasAttribute("aria-current"));
-  let ultimo = scrollY, acum = 0, mini = false, segue = 0;
   const pinta = (a, seco) => {
     if (!tinta) return;
     links.forEach((x) => x.classList.toggle("is-tinta", x === a));
@@ -266,14 +265,9 @@ export function capsula(topo, { sempre = false } = {}) {
     const cs = getComputedStyle(topo), livre = topo.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ocupa = cap.scrollWidth - vaos.reduce((x, v) => x + v.offsetWidth, 0);
     vaos.forEach((v) => { v.style.width = (topo.classList.contains("is-cap") ? 14 : Math.max(14, (livre - ocupa) / vaos.length)) + "px"; });
   };
-  const persegue = (ms) => { const fim = performance.now() + ms; cancelAnimationFrame(segue); const f = () => { pinta(atual, true); if (performance.now() < fim) segue = requestAnimationFrame(f); }; f(); };
   const muda = () => {
-    const y = scrollY, d = y - ultimo; ultimo = y;
-    const eraCap = topo.classList.contains("is-cap"), cp = sempre || y > 48;
-    acum = Math.sign(d) === Math.sign(acum) ? acum + d : d;
-    if (cp !== eraCap) { topo.classList.toggle("is-cap", cp); abre(); }
-    const m = cp && !sempre && (acum > 36 ? true : acum < -24 ? false : mini) && y > 200;
-    if (m !== mini) { mini = m; topo.classList.toggle("is-mini", m); persegue(700); }
+    const cp = sempre || scrollY > 48;
+    if (cp !== topo.classList.contains("is-cap")) { topo.classList.toggle("is-cap", cp); abre(); }
   };
   topo.classList.toggle("is-cap", sempre || scrollY > 48);
   pinta(atual, true); abre();
@@ -282,8 +276,6 @@ export function capsula(topo, { sempre = false } = {}) {
   document.fonts?.ready.then(() => { if (topo.isConnected) { abre(); pinta(atual, true); } });
   links.forEach((a) => a.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && pinta(a)));
   nav?.addEventListener("pointerleave", () => pinta(atual));
-  cap.addEventListener("pointerenter", () => { if (mini) { topo.classList.add("is-aberta"); persegue(700); } });
-  cap.addEventListener("pointerleave", () => { if (topo.classList.contains("is-aberta")) { topo.classList.remove("is-aberta"); persegue(700); } });
 }
 
 /* ---------- Menu lateral do painel: a mesma tinta, agora na vertical ---------- */

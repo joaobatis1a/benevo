@@ -1,7 +1,7 @@
 // Entrada: a mesma corda liga a casa de quem doa, a ONG e a casa de quem recebe.
 // As peças correm por ela enquanto a palavra muda: sobra, segue, serve. Cada etapa é a porta de uma conta.
-import { $, $$, esc, state, peca, largura, fonte } from "./comum.js?v=88";
-import { calmo, viagem, trocaPalavra, cena } from "./movimento.js?v=88";
+import { $, $$, esc, state, peca, largura, fonte } from "./comum.js?v=89";
+import { calmo, viagem, trocaPalavra, cena } from "./movimento.js?v=89";
 
 const PASSOS = [
   { palavra: "sobra", id: "doador", papel: "Quero doar", quem: "Entrar como Ana, doadora", cor: "#f5b93c" },
