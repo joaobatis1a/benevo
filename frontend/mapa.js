@@ -1,5 +1,5 @@
 // Motor do mapa: ruas do OpenStreetMap pintadas com as cores da Benevo, só a Região Metropolitana do Recife e sempre em 2D.
-import { calmo, aoSair } from "./movimento.js?v=89";
+import { calmo, aoSair } from "./movimento.js?v=90";
 
 export const RMR = { n: -7.72, s: -8.42, w: -35.24, e: -34.8 };
 export const RECIFE = [-8.075, -34.905];
@@ -51,7 +51,7 @@ function corda(a, b, n = 60) {
   return Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [u * u * A[0] + 2 * u * t * C[0] + t * t * B[0], u * u * A[1] + 2 * u * t * C[1] + t * t * B[1]]; });
 }
 
-export function fazMapa(el, { tema = "sol", folga = () => 60, esquerda = () => 0, aoTocar, embutido = false } = {}) {
+export function fazMapa(el, { tema = "sol", folga = () => 60, esquerda = () => 0, teto = () => 0, evita = () => null, aoTocar, embutido = false } = {}) {
   const K = TEMAS[tema], lib = window.maplibregl, marcos = [], gl = document.createElement("div"), ll = (p) => [p[1], p[0]];
   gl.className = "mapk__gl"; gl.setAttribute("aria-hidden", "true"); el.classList.add("mapk"); el.style.setProperty("--terra", K.terra); el.style.setProperty("--texto", K.texto); el.prepend(gl);
   const falha = () => { if (!el.querySelector(".mapk__falha")) el.insertAdjacentHTML("beforeend", `<p class="mapk__falha">As ruas não carregaram. Confira sua conexão e recarregue a página.</p>`); };
@@ -75,13 +75,54 @@ export function fazMapa(el, { tema = "sol", folga = () => 60, esquerda = () => 0
 
   /* o nome fica embaixo da peça; sobe se fosse cobrir o "você", e nunca passa da borda do mapa */
   let q = 0;
+  /* peças vizinhas se afastam até caberem lado a lado; quem saiu do lugar fica preso por um fio ao ponto certo */
+  const afasta = (eu, pe, x0, x1) => {
+    const y0 = teto(), cx = marcos.filter((m) => m.t && !m.el.classList.contains("is-fora")).map((m) => {
+      const g = m.el.querySelector(".peca"), sel = m.el.classList.contains("is-sel"), z = sel ? 1.45 : m.el.classList.contains("is-longe") ? 0.78 : 1, p = map.project(ll(m.p)), w = g.offsetWidth * z, h = g.offsetHeight * z, lw = m.t.offsetWidth / 2;
+      m.cima = !!pe && Math.abs(pe.x - p.x) < lw + eu.eu.offsetWidth / 2 && pe.y > p.y - 10 && pe.y < p.y + 80; // o nome sobe se fosse cobrir o "você"
+      return { m, p, w, h, sel, x: p.x, y: p.y - h / 2, vista: p.x > x0 && p.x < x1 && p.y > y0 && p.y < gl.clientHeight };
+    });
+    // sem espaço entre os dois pontos, a distância fica só na ficha
+    const alvo = cx.find((c) => c.sel);
+    marcos.filter((m) => m.km).forEach((m) => {
+      const p = map.project(ll(m.p)), w = m.km.offsetWidth / 2 + 6, h = m.km.offsetHeight / 2 + 4, bate = (x, y, lw, lh) => Math.abs(p.x - x) < w + lw / 2 && Math.abs(p.y - y) < h + lh / 2;
+      m.some = (!!pe && bate(pe.x, pe.y, eu.eu.offsetWidth, eu.eu.offsetHeight * 0.8)) || (!!alvo && (bate(alvo.x, alvo.y, alvo.w, alvo.h) || bate(Math.min(Math.max(alvo.x, x0 + alvo.m.t.offsetWidth / 2), x1 - alvo.m.t.offsetWidth / 2), alvo.p.y + (alvo.m.cima ? -alvo.h - 14 : 14), alvo.m.t.offsetWidth, alvo.m.t.offsetHeight)));
+      m.el.style.visibility = m.some ? "hidden" : "";
+    });
+    // a escolhida fica no ponto certo com o nome, e as outras é que abrem espaço
+    const s = cx.find((c) => c.sel); if (s) { const lh = s.m.t.offsetHeight; cx.push({ fixo: true, nome: true, x: s.x, y: s.m.cima ? s.y - s.h / 2 - lh / 2 : s.p.y + lh / 2, w: s.m.t.offsetWidth, h: lh }); }
+    marcos.filter((m) => m.km && !m.some).forEach((m) => { const p = map.project(ll(m.p)); cx.push({ fixo: true, nome: true, x: p.x, y: p.y, w: m.km.offsetWidth, h: m.km.offsetHeight }); });
+    const bt = evita(), cx0 = gl.getBoundingClientRect(), rb = bt?.getBoundingClientRect(); // o botão por cima do mapa também ocupa lugar
+    if (rb?.width) cx.push({ fixo: true, x: rb.left - cx0.left + rb.width / 2, y: rb.top - cx0.top + rb.height / 2, w: rb.width, h: rb.height });
+    if (pe) cx.push({ fixo: true, p: pe, x: pe.x, y: pe.y, w: eu.eu.offsetWidth, h: eu.eu.offsetHeight * 0.8 });
+    for (let n = 0; n < 60; n++) {
+      let mexeu = false;
+      for (let i = 0; i < cx.length; i++) for (let j = i + 1; j < cx.length; j++) {
+        const a = cx[i], b = cx[j]; if ((a.fixo && b.fixo) || (a.sel && b.nome) || (b.sel && a.nome)) continue;
+        const fx = (a.w + b.w) / 2 + 4 - Math.abs(a.x - b.x), fy = (a.h + b.h) / 2 + 4 - Math.abs(a.y - b.y);
+        if (fx <= 0.5 || fy <= 0.5) continue;
+        mexeu = true; const eixo = fx < fy || n > 24 ? "x" : "y", f = ((eixo === "x" ? fx : fy) + 0.5) * (a[eixo] <= b[eixo] ? 1 : -1), pa = a.fixo || (a.sel && !b.fixo) ? 0 : b.fixo || b.sel ? 1 : 0.5;
+        a[eixo] -= f * pa; b[eixo] += f * (1 - pa);
+      }
+      cx.forEach((c) => { if (c.vista) { c.x = Math.min(Math.max(c.x, x0 + c.w / 2), x1 - c.w / 2); c.y = Math.max(c.y, y0 + c.h / 2); } });
+      if (!mexeu) break;
+    }
+    cx.forEach((c) => {
+      if (c.fixo) return;
+      const dx = c.x - c.p.x, dy = c.y + c.h / 2 - c.p.y, s = c.m.el.style, longe = Math.hypot(dx, dy);
+      c.m.dx = dx; c.m.dy = dy; s.setProperty("--sx", `${dx.toFixed(1)}px`); s.setProperty("--sy", `${dy.toFixed(1)}px`);
+      const my = dy - c.h * 0.35; s.setProperty("--fio", `${Math.hypot(dx, my).toFixed(1)}px`); s.setProperty("--ang", `${Math.atan2(my, dx).toFixed(3)}rad`);
+      c.m.el.classList.toggle("is-preso", longe > 14 && !c.sel && !(pe && Math.abs(pe.x - c.p.x) < eu.eu.offsetWidth / 2 + 6 && Math.abs(pe.y - c.p.y) < 30));
+    });
+  };
   const arruma = () => {
     const eu = marcos.find((m) => m.eu), pe = eu && map.project(ll(eu.p)), x0 = esquerda() + 10, x1 = gl.clientWidth - 10;
+    afasta(eu, pe, x0, x1);
     marcos.forEach((m) => {
       if (!m.t) return;
-      const p = map.project(ll(m.p)), l = (m.t.offsetWidth || 0) / 2, y = p.y + m.dy;
+      const p = map.project(ll(m.p)), l = (m.t.offsetWidth || 0) / 2; p.x += m.dx || 0;
       m.t.style.setProperty("--dx", `${Math.max(x0 - (p.x - l), 0) - Math.max(p.x + l - x1, 0)}px`);
-      m.t.classList.toggle("is-cima", !!pe && Math.abs(pe.x - p.x) < l + eu.eu.offsetWidth / 2 && pe.y > y - 10 && pe.y < y + 80);
+      m.t.classList.toggle("is-cima", !!m.cima);
     });
   };
   const fila = () => { cancelAnimationFrame(q); q = requestAnimationFrame(() => vivo && arruma()); };
@@ -96,7 +137,7 @@ export function fazMapa(el, { tema = "sol", folga = () => 60, esquerda = () => 0
     poe(p, html, { cls = "", ancora = "bottom", desvio = [0, 0] } = {}) {
       const d = document.createElement("div"); d.className = "pino " + cls; d.innerHTML = html;
       const mk = new lib.Marker({ element: d, anchor: ancora, offset: desvio }).setLngLat(ll(p)).addTo(map);
-      const m = { el: d, p, dy: desvio[1], eu: cls.includes("--eu") && d.querySelector("b"), t: d.querySelector(".pino__t"), move(n) { m.p = n; mk.setLngLat(ll(n)); fila(); }, tira() { mk.remove(); marcos.splice(marcos.indexOf(m), 1); } };
+      const m = { el: d, p, dy: desvio[1], eu: cls.includes("--eu") && d.querySelector("b"), t: d.querySelector(".pino__t"), km: d.querySelector(".pino__km"), move(n) { m.p = n; mk.setLngLat(ll(n)); fila(); }, tira() { mk.remove(); marcos.splice(marcos.indexOf(m), 1); } };
       marcos.push(m); fila(); return m;
     },
     arruma: () => fila(),

@@ -1,7 +1,7 @@
 // ONGs no mapa: uma peça de verdade marca cada uma, e um varal liga a sua casa até a escolhida.
-import { $, $$, esc, ph, state, ONGS, render, plural, ong, todas, peca, abertaAgora, trilha, busca, varalDe, aviso, espera } from "./comum.js?v=89";
-import { calmo, varal, transicao } from "./movimento.js?v=89";
-import { fazMapa, BAIRROS, RECIFE, distKm, fmtKm, naRMR } from "./mapa.js?v=89";
+import { $, $$, esc, ph, state, ONGS, render, plural, ong, todas, peca, abertaAgora, trilha, busca, varalDe, aviso, espera } from "./comum.js?v=90";
+import { calmo, varal, transicao } from "./movimento.js?v=90";
+import { fazMapa, BAIRROS, RECIFE, distKm, fmtKm, naRMR } from "./mapa.js?v=90";
 
 const MARCO = { esperanca: "urso-cachecol", vestir: "caminhao", abraco: "patinho", cuidar: "triciclo", acolhem: "vestido-amarelo", amarela: "vestido-rosa", recomeco: "carrinho-azul" };
 const TOM = { esperanca: "s", vestir: "m", abraco: "s", cuidar: "c", acolhem: "s", amarela: "m", recomeco: "y" };
@@ -25,7 +25,7 @@ export function fichaOng(o, vitrine = false) {
     <div class="lugar-f__t">
       <h2 tabindex="-1">${esc(o.nome)}</h2><p>${esc(o.desc)}</p>
       <dl><div><dt>Onde</dt><dd>${esc(o.end.replace(" · ", ", "))}<small>a ${fmtKm(d)} de você, em linha reta</small></dd></div>
-        <div><dt>Quando</dt><dd>${a.txt}<small>${esc(o.horario)}</small></dd></div>
+        <div><dt>Quando</dt><dd>${a.txt.replace(/às /g, "às\u00a0")}<small>${esc(o.horario)}</small></dd></div>
         <div><dt>No varal</dt><dd>${l.length ? plural(l.length, "peça disponível", "peças disponíveis") : "Nada disponível agora"}</dd></div></dl>
       <div class="acoes">${minha ? `<a class="btn" href="${quem ? "#/beneficiario/catalogo" : "#/doador/doar"}">${quem ? "Ver as peças" : "Doar para ela"}</a>` : `<button class="btn" type="button" data-escolhe>${quem ? "Quero retirar aqui" : "Quero doar aqui"}</button>`}
         <a class="btn btn--linha" href="https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}" target="_blank" rel="noopener">Como chegar</a></div>
@@ -51,11 +51,11 @@ export const mapa = {
   },
   liga() {
     const caixa = $(".mapa"), painel = $(".mapa__p"), lista = $("#lugares"), ficha = $("#ficha"), f = state.oMap, org = origem(), celular = () => innerWidth <= 860;
-    let sel = null, etiqueta = null, vez = 0, eu = null;
-    const M = fazMapa($("#mapa"), { tema: state.session === "beneficiario" ? "noite" : "sol", esquerda: () => (celular() ? 0 : painel.offsetLeft + painel.offsetWidth), folga: () => (celular() ? { top: sel ? 214 : 178, bottom: 114, left: 54, right: 54 } : { top: sel ? 278 : 232, bottom: 84, left: painel.offsetWidth + 116, right: 96 }) });
+    let sel = null, rolado = 0, etiqueta = null, vez = 0, eu = null;
+    const M = fazMapa($("#mapa"), { tema: state.session === "beneficiario" ? "noite" : "sol", teto: () => (celular() ? 82 : 92), evita: () => (celular() ? $("[data-aqui]") : null), esquerda: () => (celular() ? 0 : painel.offsetLeft + painel.offsetWidth), folga: () => (celular() ? { top: sel ? 168 : 146, bottom: sel ? 78 : 66, left: 48, right: 48 } : { top: sel ? 278 : 232, bottom: 134, left: painel.offsetWidth + 116, right: 96 }) });
     const pinos = new Map();
     if (M) {
-      ONGS.slice().sort((a, b) => b.lat - a.lat).forEach((o, i) => { const p = M.poe([o.lat, o.lng], `<button type="button" class="pino__b" data-oid="${o.id}" aria-label="${esc(o.nome)}" style="--i:${i}">${peca(marco(o), { chao: true })}<span class="pino__t">${esc(o.nome)}</span></button>`, { desvio: [0, distKm(org.p, [o.lat, o.lng]) < 1 ? -30 : 0] }); p.el.style.zIndex = 10 + i; p.base = 10 + i; pinos.set(o.id, p); });
+      ONGS.slice().sort((a, b) => b.lat - a.lat).forEach((o, i) => { const p = M.poe([o.lat, o.lng], `<button type="button" class="pino__b" data-oid="${o.id}" aria-label="${esc(o.nome)}" style="--i:${i}">${peca(marco(o), { chao: true })}<span class="pino__t">${esc(o.nome)}</span></button>`); p.el.style.zIndex = 10 + i; p.base = 10 + i; pinos.set(o.id, p); });
       if (naRMR(org.p)) { eu = M.poe(org.p, `<span class="eu-m" role="img" aria-label="Você está aqui">${`<b aria-hidden="true">${[..."você"].map((l, k) => `<i style="--k:${k}">${l}</i>`).join("")}</b>`.repeat(2)}</span>`, { cls: "pino--eu", ancora: "center" }).el; eu.style.zIndex = 9; }
       M.enquadra([...ONGS.map((o) => [o.lat, o.lng]), org.p], false);
     }
@@ -67,7 +67,7 @@ export const mapa = {
     };
     const viva = (id) => { pinos.forEach((p, k) => { p.el.classList.toggle("is-viva", k === id); p.el.style.zIndex = k === id ? 60 : p.base; }); $$(".lugar", lista).forEach((b) => b.classList.toggle("is-viva", b.dataset.oid === id)); };
     const abre = (id, foco = true) => {
-      const o = ONGS.find((x) => x.id === id), n = ++vez; sel = id; state.mapSel = id;
+      const o = ONGS.find((x) => x.id === id), n = ++vez; if (!sel) rolado = scrollY; sel = id; state.mapSel = id;
       viva(null); pinos.forEach((p, k) => { p.el.classList.toggle("is-sel", k === id); p.el.classList.toggle("is-longe", k !== id); if (k === id) p.el.style.zIndex = 61; });
       const poe = () => { ficha.innerHTML = fichaOng(o); painel.classList.add("tem-ficha"); $(".mapa__l").inert = true; ficha.inert = false; const v = $(".varal", ficha); if (v) varal(v);
         $("[data-volta]", ficha).addEventListener("click", fecha);
@@ -77,14 +77,15 @@ export const mapa = {
       if (celular()) window.scrollTo({ top: 0, behavior: calmo ? "auto" : "smooth" });
       if (!M) return;
       etiqueta?.tira(); etiqueta = null;
-      const lugar = [o.lat, o.lng]; M.enquadra([lugar, org.p]);
+      const lugar = [o.lat, o.lng]; M.map.resize(); M.enquadra([lugar, org.p]);
       if (!calmo) eu?.firstElementChild.animate([{ rotate: "0deg" }, { rotate: "-13deg" }, { rotate: "9deg" }, { rotate: "-5deg" }, { rotate: "0deg" }], { duration: 1700, delay: 260, easing: "ease-out" }); // a corda puxa a palavra
       const meio = M.fio(org.p, lugar, () => { if (n === vez && distKm(org.p, lugar) >= 1) etiqueta = M.poe(meio, `<span class="pino__km">${fmtKm(distKm(org.p, lugar))}</span>`, { cls: "pino--km", ancora: "center" }); if (etiqueta) etiqueta.el.style.zIndex = 62; });
     };
     const fecha = () => {
       vez++; const era = sel; sel = null; state.mapSel = null; painel.classList.remove("tem-ficha"); $(".mapa__l").inert = false; ficha.inert = true;
       pinos.forEach((p) => { p.el.classList.remove("is-sel", "is-longe"); p.el.style.zIndex = p.base; });
-      etiqueta?.tira(); etiqueta = null; M?.fio(null); M?.enquadra(todosNoMapa());
+      etiqueta?.tira(); etiqueta = null; M?.fio(null); M?.map.resize(); M?.enquadra(todosNoMapa());
+      if (celular()) window.scrollTo({ top: rolado, behavior: "instant" });
       $(`[data-oid="${era}"]`, lista)?.focus({ preventScroll: true });
     };
     ficha.inert = true; pintaLista();

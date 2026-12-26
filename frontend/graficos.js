@@ -1,5 +1,5 @@
 // Gráficos da Benevo: as quantidades ficam penduradas na corda, como toalhas. Quanto mais comprida, maior o número.
-import { $, $$, esc } from "./comum.js?v=89";
+import { $, $$, esc } from "./comum.js?v=90";
 
 const redondo = (m) => { const p = [4, 6, 8, 10, 12, 14, 16, 20, 24, 30, 40, 50, 60, 80, 100]; return p.find((x) => x >= m) || Math.ceil(m / 50) * 50; };
 /* series: [{ k, nome, cor }]; corte marca um limite no eixo (ex.: o prazo) */

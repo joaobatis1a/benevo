@@ -1,12 +1,12 @@
 // Painel da ONG: quem quer entrar, o que está no varal, quem vem buscar e o que tudo isso rendeu.
-import { imagem, $, $$, esc, ph, state, CATS, CONDICOES, render, plural, lista, iniciais, primeiro, data, faz, tamanho, ong, todas, acha, disponiveis, novoId, prazo, faltam, abertaAgora, peca, mini, letra, pendura, ficha, tom, varalDe, abertura, largura, letras, estrelas, trilha, dd, encheDD, ligaDD, tamanhosDD, campo, texto, tipos, chave, busca, confere, limpaErro, notas, ligaNotas, aviso, dialogo, pergunta, gaveta, palco, ligaPecas, espera } from "./comum.js?v=89";
-import { arquivo } from "./dados.js?v=89";
-import { calmo, transicao } from "./movimento.js?v=89";
-import { fatos } from "./doador.js?v=89";
-import { dados, ligaDados, avisos, ligaAvisos, rostoGrande, ligaFoto } from "./perfil.js?v=89";
-import { fazMapa } from "./mapa.js?v=89";
-import { marco, fichaOng } from "./ongs.js?v=89";
-import { toalhas, barras, ligaToalhas } from "./graficos.js?v=89";
+import { imagem, $, $$, esc, ph, state, CATS, CONDICOES, render, plural, lista, iniciais, primeiro, data, faz, tamanho, ong, todas, acha, disponiveis, novoId, prazo, faltam, abertaAgora, peca, mini, letra, pendura, ficha, tom, varalDe, abertura, largura, letras, estrelas, trilha, dd, encheDD, ligaDD, tamanhosDD, campo, texto, tipos, chave, busca, confere, limpaErro, notas, ligaNotas, aviso, dialogo, pergunta, gaveta, palco, ligaPecas, espera } from "./comum.js?v=90";
+import { arquivo } from "./dados.js?v=90";
+import { calmo, transicao } from "./movimento.js?v=90";
+import { fatos } from "./doador.js?v=90";
+import { dados, ligaDados, avisos, ligaAvisos, rostoGrande, ligaFoto } from "./perfil.js?v=90";
+import { fazMapa } from "./mapa.js?v=90";
+import { marco, fichaOng } from "./ongs.js?v=90";
+import { toalhas, barras, ligaToalhas } from "./graficos.js?v=90";
 
 /* ---------- O que a ONG tem agora ---------- */
 const DIA = 864e5, daqui = () => ong().id;

@@ -1,9 +1,9 @@
 // Área de quem recebe: o que serve em cada pessoa da casa, a reserva e a retirada.
-import { $, $$, esc, ph, state, CATS, CONDICOES, render, plural, lista, primeiro, data, diaSemana, faz, tamanho, ong, disponiveis, deQuem, acha, prazo, faltam, serveEm, peca, tom, letra, bloco, fileiras, varalDe, abertura, trilha, dd, busca, campo, chave, confere, limpaErro, ligaDD, aviso, dialogo, pergunta, palco, ligaPecas } from "./comum.js?v=89";
-import { fatos, ligaPerfil } from "./doador.js?v=89";
-import { DADOS, dados, avisos, placar, rostoGrande, fita, ligaFita } from "./perfil.js?v=89";
-import { marco } from "./ongs.js?v=89";
-import { calmo, transicao } from "./movimento.js?v=89";
+import { $, $$, esc, ph, state, CATS, CONDICOES, render, plural, lista, primeiro, data, diaSemana, faz, tamanho, ong, disponiveis, deQuem, acha, prazo, faltam, serveEm, peca, tom, letra, bloco, fileiras, varalDe, abertura, trilha, dd, busca, campo, chave, confere, limpaErro, ligaDD, aviso, dialogo, pergunta, palco, ligaPecas } from "./comum.js?v=90";
+import { fatos, ligaPerfil } from "./doador.js?v=90";
+import { DADOS, dados, avisos, placar, rostoGrande, fita, ligaFita } from "./perfil.js?v=90";
+import { marco } from "./ongs.js?v=90";
+import { calmo, transicao } from "./movimento.js?v=90";
 
 const daCasa = (p) => !p.quem && p.it && p.it.ong === ong().id;
 export const ativos = () => state.pedidos.filter((p) => p.ativo).map((p) => ({ ...p, it: acha(p.id) })).filter(daCasa);

@@ -1,7 +1,7 @@
 // Área de quem doa.
-import { imagem, $, $$, esc, ph, state, CATS, CONDICOES, render, plural, lista, primeiro, iniciais, maiuscula, data, diaSemana, faz, tamanho, ong, minhas, codigoDe, faltam, novoId, peca, pendura, ficha, tom, letra, bloco, fileiras, varalDe, abertura, estrelas, trilha, dd, tamanhosDD, encheDD, ligaDD, campo, texto, tipos, chave, busca, confere, limpaErro, notas, ligaNotas, aviso, dialogo, pergunta, palco, ligaPecas, ligaTrilha } from "./comum.js?v=89";
-import { transicao, revela, varal } from "./movimento.js?v=89";
-import { DADOS, dados, ligaDados, avisos, ligaAvisos, placar, rostoGrande, ligaFoto } from "./perfil.js?v=89";
+import { imagem, $, $$, esc, ph, state, CATS, CONDICOES, render, plural, lista, primeiro, iniciais, maiuscula, data, diaSemana, faz, tamanho, ong, minhas, codigoDe, faltam, novoId, peca, pendura, ficha, tom, letra, bloco, fileiras, varalDe, abertura, estrelas, trilha, dd, tamanhosDD, encheDD, ligaDD, campo, texto, tipos, chave, busca, confere, limpaErro, notas, ligaNotas, aviso, dialogo, pergunta, palco, ligaPecas, ligaTrilha } from "./comum.js?v=90";
+import { transicao, revela, varal } from "./movimento.js?v=90";
+import { DADOS, dados, ligaDados, avisos, ligaAvisos, placar, rostoGrande, ligaFoto } from "./perfil.js?v=90";
 
 /* as três etapas da Benevo organizam tudo: o que sobra, o que segue e o que serve */
 export const ETAPAS = [

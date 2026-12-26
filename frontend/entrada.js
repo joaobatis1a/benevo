@@ -1,7 +1,7 @@
 // Entrada: a mesma corda liga a casa de quem doa, a ONG e a casa de quem recebe.
 // As peças correm por ela enquanto a palavra muda: sobra, segue, serve. Cada etapa é a porta de uma conta.
-import { $, $$, esc, state, peca, largura, fonte } from "./comum.js?v=89";
-import { calmo, viagem, trocaPalavra, cena } from "./movimento.js?v=89";
+import { $, $$, esc, state, peca, largura, fonte } from "./comum.js?v=90";
+import { calmo, viagem, trocaPalavra, cena } from "./movimento.js?v=90";
 
 const PASSOS = [
   { palavra: "sobra", id: "doador", papel: "Quero doar", quem: "Entrar como Ana, doadora", cor: "#f5b93c" },
@@ -63,7 +63,7 @@ export function ligaEntrada() {
   const proximo = () => { if (document.hidden) return; if (preso) { troca(); v.vai(qual, passo); fala(); return; } if (passo < 2) return vai(passo + 1); troca(); vai(0); };
   const marca = () => { clearInterval(relogio); if (!calmo) relogio = setInterval(() => (el.isConnected ? proximo() : clearInterval(relogio)), 3600); };
   fonte.then(() => { const w = PASSOS[passo].palavra; $$("[data-l]", palavra).forEach((s, i) => { s.style.width = largura(w[i]) + "em"; }); });
-  carrega(qual); carrega(qual + 1); if (calmo) vai(0, true); else setTimeout(() => el.isConnected && vai(0), 120);
+  carrega(qual); carrega(qual + 1); if (calmo) vai(0, true); else setTimeout(() => { if (el.isConnected) { v.guarda(qual); vai(0); } }, 120);
   marca(); cena($(".entrada__cena", el));
   portas.forEach((p, k) => {
     const segura = () => { preso = true; if (k !== passo) vai(k); marca(); };

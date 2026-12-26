@@ -1,5 +1,5 @@
 // O que as telas de perfil têm em comum: números no varal, dados que se editam na própria linha, fita métrica e avisos com um brinquedo que reage.
-import { ficha, $, $$, esc, ph, CATS, render, iniciais, aviso, peca, pendura } from "./comum.js?v=89";
+import { ficha, $, $$, esc, ph, CATS, render, iniciais, aviso, peca, pendura } from "./comum.js?v=90";
 
 const FIO = `<svg class="bloco__fio" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q50 19 100 1"/></svg>`;
 

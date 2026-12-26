@@ -198,9 +198,10 @@ export function varal(el) {
 
 /* ---------- Viagem: grupos de peças que correm pela mesma corda, de casa em casa ---------- */
 export function viagem(el, lugar) {
-  const linhas = $$("path", el), grupos = $$(".viagem", el).map((g) => ({ g, x: -0.6, de: -0.6, ate: -0.6, t: 9, v: 0, a: 0, itens: $$("[data-p]", g).map(ler) }));
+  const linhas = $$("path", el), grupos = $$(".viagem", el).map((g) => ({ g, x: -9, de: -9, ate: -9, t: 9, v: 0, a: 0, itens: $$("[data-p]", g).map(ler) }));
   const T = 1.55;
   let W = 1, topo = 40, barriga = 40;
+  const maior = () => Math.max(...grupos.map((g) => g.larg)) / W; // quem entra e quem sai andam a mesma distância: um nunca alcança o outro
   const curva = (x) => topo + barriga * 4 * (x / W) * (1 - x / W);
   const medir = () => {
     const cs = getComputedStyle(el);
@@ -215,7 +216,7 @@ export function viagem(el, lugar) {
   const pinta = () => {
     const vis = [];
     grupos.forEach((g) => {
-      const fora = g.x < -0.3 || g.x > 1.3; g.g.style.visibility = fora ? "hidden" : "";
+      const fora = g.x * W - g.meio > W + 60 || g.x * W + g.larg - g.meio < -60; g.g.style.visibility = fora ? "hidden" : "";
       if (!fora) g.itens.forEach((o) => { o.x = g.x * W + o.dx - g.meio; o.y = curva(o.x) + 5 + o.peso * 10; o.incl = o.meia ? (Math.atan((curva(o.x + 40) - curva(o.x - 40)) / 80) * 180) / Math.PI : 0; vis.push(o); });
     });
     estica(vis.sort((a, b) => a.x - b.x), curva, -40, W + 40, linhas);
@@ -235,12 +236,12 @@ export function viagem(el, lugar) {
   });
   return {
     vai(n, passo, seco) {
-      const g = grupos[n], ate = lugar(passo, g.larg / W);
+      const g = grupos[n], ate = passo > 2 ? 1.1 + maior() : lugar(passo, g.larg / W); // depois da última casa, sai inteiro da tela
       if (seco || calmo) { g.x = g.de = g.ate = ate; g.t = T; pinta(); return; }
       g.de = g.x; g.ate = ate; g.t = 0; g.v = 0;
     },
     /* de volta ao começo da corda, fora da tela */
-    guarda(n) { const g = grupos[n]; g.x = g.de = g.ate = -0.6; g.t = T; },
+    guarda(n) { const g = grupos[n]; g.x = g.de = g.ate = -0.1 - maior(); g.t = T; },
     centro: (n) => [grupos[n].x * W, topo + barriga],
     pinta,
   };
